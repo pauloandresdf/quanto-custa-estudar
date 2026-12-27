@@ -251,7 +251,6 @@ def compute_index(cfg: dict, raw: dict) -> dict:
             "weights": default_prof["weights"],
             "transport_subweights": t_weights,
             "simulator_defaults": cfg["simulator_defaults"],
-            "analytics": cfg.get("analytics", {}),
             "official_weights_rm_recife": official_weights_info,
         },
         "latest": default_prof["latest"],
@@ -264,7 +263,7 @@ def compute_index(cfg: dict, raw: dict) -> dict:
                 "description": (
                     "Adição de 3 perfis selecionáveis (República/Aluguel, Mora com a família e "
                     "Referência Oficial IBGE RM Recife via SIDRA v/66) dispensando dependência "
-                    "de coleta primária em campo, além de instrumentação de medição de impacto."
+                    "de coleta primária em campo, e indicador de impacto real no poder de compra."
                 ),
             },
             {

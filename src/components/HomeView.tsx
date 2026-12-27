@@ -7,11 +7,13 @@ import {
   TrendingDown,
   TrendingUp,
   Users,
+  Wallet,
 } from 'lucide-react';
 import type { ComponentKey, IndexDataset, ProfileId, StudentProfile, TabId } from '../types';
 import {
   COMPONENT_COLORS,
   COMPONENT_LABELS,
+  fmtBRL,
   fmtDateBR,
   fmtNumber,
   fmtPP,
@@ -289,6 +291,90 @@ export function HomeView({ data, profile, onSelectProfile, onNavigate }: HomeVie
           })}
         </div>
       </section>
+
+      {/* Real Economic Impact on Purchasing Power & Scholarship */}
+      {(() => {
+        const factor = latest.indice_geral / 100;
+        const bolsaNominal = 700; // Bolsa PIBIC / iniciação científica referência
+        const bolsaPoderReal = bolsaNominal / factor;
+        const bolsaPerdaReal = bolsaNominal - bolsaPoderReal;
+        const bolsaPerdaPct = ((bolsaPoderReal / bolsaNominal) - 1) * 100;
+        const reajusteNecessario = (factor - 1) * 100;
+
+        const cestaBase = 1650; // Orçamento base referência em jan/2024
+        const cestaHoje = cestaBase * factor;
+        const extraMes = cestaHoje - cestaBase;
+        const extraAno = extraMes * 12;
+        const gapVsIpca12m = (v12m.geral ?? 0) - (v12m.ipca_geral ?? 0);
+
+        return (
+          <section className="rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50/70 via-white to-slate-50 p-6 shadow-2xs">
+            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-teal-800">
+                  <Wallet className="h-4 w-4" />
+                  Impacto Real no Bolso ({profile.short_label})
+                </div>
+                <h2 className="mt-1 text-lg font-bold text-slate-900">
+                  O que esses números significam na prática para quem estuda?
+                </h2>
+              </div>
+              <span className="text-xs text-slate-500">
+                Base {metadata.base_month} = 100 → {fmtNumber(latest.indice_geral)} pts
+              </span>
+            </div>
+
+            <div className="mt-4 grid gap-4 md:grid-cols-3">
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <div className="text-xs font-semibold text-slate-500">
+                  Poder de compra de uma bolsa de R$ 700 (PIBIC)
+                </div>
+                <div className="tabular-nums mt-1.5 text-2xl font-extrabold text-slate-900">
+                  {fmtBRL(bolsaPoderReal)}
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  Sem reajuste desde {metadata.base_month}, uma bolsa fixa de R$ 700 perdeu{' '}
+                  <strong className="tabular-nums text-amber-700">
+                    {fmtBRL(bolsaPerdaReal)}/mês ({fmtPct(bolsaPerdaPct)})
+                  </strong>{' '}
+                  em poder de compra real. Repor a inflação exigiria{' '}
+                  <strong className="tabular-nums">+{fmtNumber(reajusteNecessario)}%</strong>.
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <div className="text-xs font-semibold text-slate-500">
+                  Custo extra em um orçamento de R$ 1.650 ({metadata.base_month})
+                </div>
+                <div className="tabular-nums mt-1.5 text-2xl font-extrabold text-amber-700">
+                  +{fmtBRL(extraMes)}/mês
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  A mesma cesta que custava {fmtBRL(cestaBase)} hoje exige{' '}
+                  <strong className="tabular-nums text-slate-900">{fmtBRL(cestaHoje)}</strong> — um
+                  peso adicional de{' '}
+                  <strong className="tabular-nums text-slate-900">{fmtBRL(extraAno)}/ano</strong>.
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <div className="text-xs font-semibold text-slate-500">
+                  Descolamento frente ao IPCA RM Recife (12m)
+                </div>
+                <div className="tabular-nums mt-1.5 text-2xl font-extrabold text-teal-800">
+                  {fmtPP(gapVsIpca12m)}
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  Em 12 meses, a cesta do estudante subiu{' '}
+                  <strong className="tabular-nums">{fmtPct(v12m.geral)}</strong> contra{' '}
+                  <strong className="tabular-nums">{fmtPct(v12m.ipca_geral)}</strong> do IPCA geral
+                  — evidência técnica para planejamento e debate de assistência estudantil.
+                </p>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
     </div>
   );
 }

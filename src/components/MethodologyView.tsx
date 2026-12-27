@@ -1,39 +1,26 @@
 import {
-  Activity,
   AlertTriangle,
   BookOpen,
+  Compass,
   ExternalLink,
   FileCode2,
   History,
-  MessageSquarePlus,
   ShieldCheck,
   Users,
 } from 'lucide-react';
 import type { IndexDataset, ProfileId } from '../types';
-import type { LocalImpactStats } from '../utils/analytics';
 import { fmtDateBR, fmtNumber } from '../utils/format';
 
 interface MethodologyViewProps {
   data: IndexDataset;
-  localStats: LocalImpactStats;
-  onFeedbackClick: () => void;
 }
 
 const REPO_URL = 'https://github.com/pauloandresdf/quanto-custa-estudar';
 const PROFILE_ORDER: ProfileId[] = ['republica', 'familia', 'ibge_recife'];
 
-export function MethodologyView({ data, localStats, onFeedbackClick }: MethodologyViewProps) {
+export function MethodologyView({ data }: MethodologyViewProps) {
   const { metadata, config, sources, revisions, profiles } = data;
   const officialW = config.official_weights_rm_recife;
-  const analyticsCfg = config.analytics;
-  const analyticsActive = Boolean(
-    analyticsCfg?.goatcounter_code || analyticsCfg?.ga4_measurement_id
-  );
-  const targets = analyticsCfg?.mvp_targets ?? {
-    monthly_visits: 100,
-    monthly_downloads: 20,
-    monthly_feedbacks: 5,
-  };
 
   return (
     <div className="space-y-6">
@@ -43,7 +30,7 @@ export function MethodologyView({ data, localStats, onFeedbackClick }: Methodolo
           Transparência & Reprodutibilidade
         </div>
         <h1 className="mt-1 text-2xl font-bold text-slate-900">
-          Metodologia, Fontes Públicas e Medição de Impacto
+          Metodologia, Fontes Públicas e Limitações
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
           Nenhuma premissa invisível e zero dependência de pesquisa manual em campo: os 3 perfis de
@@ -71,16 +58,6 @@ export function MethodologyView({ data, localStats, onFeedbackClick }: Methodolo
           >
             <BookOpen className="h-4 w-4 text-teal-700" />
             Manual de Uso
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
-          <a
-            href={`${REPO_URL}/blob/main/docs/medicao-de-impacto.md`}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-teal-300 bg-teal-50 px-3.5 py-2 text-xs font-semibold text-teal-900 hover:bg-teal-100"
-          >
-            <Activity className="h-4 w-4 text-teal-700" />
-            Guia de Medição de Impacto
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </div>
@@ -155,7 +132,7 @@ export function MethodologyView({ data, localStats, onFeedbackClick }: Methodolo
         )}
       </section>
 
-      {/* Formulas & Impact Measurement */}
+      {/* Formulas & Practical Impact */}
       <section className="grid gap-6 md:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
           <h2 className="text-base font-bold text-slate-900">Fórmulas Auditáveis</h2>
@@ -186,65 +163,29 @@ export function MethodologyView({ data, localStats, onFeedbackClick }: Methodolo
           </div>
         </div>
 
-        {/* Impact & Feedback Panel */}
+        {/* Practical Value of Knowing These Numbers */}
         <div className="rounded-2xl border border-teal-200 bg-teal-50/40 p-6 shadow-2xs">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-base font-bold text-slate-900">
-              <Activity className="h-4 w-4 text-teal-700" />
-              Medição de Impacto & Feedback
-            </div>
-            <span
-              className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                analyticsActive
-                  ? 'bg-emerald-100 text-emerald-800'
-                  : 'bg-slate-200 text-slate-700'
-              }`}
-            >
-              {analyticsActive ? 'Telemetria global ativa' : 'Modo local (sem cookies)'}
-            </span>
+          <div className="flex items-center gap-2 text-base font-bold text-slate-900">
+            <Compass className="h-4 w-4 text-teal-700" />
+            Qual é o impacto prático de acompanhar esses dados?
           </div>
-          <p className="mt-1 text-xs text-slate-600">
-            Metas iniciais do MVP: <strong>{targets.monthly_visits} acessos/mês</strong>,{' '}
-            <strong>{targets.monthly_downloads} downloads (Excel/PDF)</strong> e{' '}
-            <strong>{targets.monthly_feedbacks}+ feedbacks</strong>. Eventos instrumentados sem
-            cookies (pronto para GoatCounter gratuito ou GA4 em <code>data/config.json</code>).
-          </p>
-
-          <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-xl bg-white p-3 ring-1 ring-slate-200">
-              <div className="tabular-nums text-lg font-extrabold text-slate-900">
-                {localStats.page_views}
-              </div>
-              <div className="text-[11px] text-slate-500">Visitas (sessão)</div>
-            </div>
-            <div className="rounded-xl bg-white p-3 ring-1 ring-slate-200">
-              <div className="tabular-nums text-lg font-extrabold text-teal-700">
-                {localStats.excel_downloads + localStats.pdf_downloads}
-              </div>
-              <div className="text-[11px] text-slate-500">Downloads Excel/PDF</div>
-            </div>
-            <div className="rounded-xl bg-white p-3 ring-1 ring-slate-200">
-              <div className="tabular-nums text-lg font-extrabold text-amber-700">
-                {localStats.profile_switches + localStats.simulator_uses}
-              </div>
-              <div className="text-[11px] text-slate-500">Interações</div>
-            </div>
-          </div>
-
-          {analyticsCfg?.feedback_url && (
-            <div className="mt-4">
-              <a
-                href={analyticsCfg.feedback_url}
-                target="_blank"
-                rel="noreferrer"
-                onClick={onFeedbackClick}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800"
-              >
-                <MessageSquarePlus className="h-4 w-4 text-teal-400" />
-                Enviar Feedback Público (1 clique via GitHub)
-              </a>
-            </div>
-          )}
+          <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-slate-700">
+            <li>
+              <strong className="text-slate-900">1. Medir a corrosão real de bolsas e auxílios:</strong>{' '}
+              traduzir o índice em poder de compra mostra exatamente quanto uma bolsa fixa (PIBIC,
+              PNAES, estágio) perdeu em R$/mês e qual reajuste reporia a inflação estudantil.
+            </li>
+            <li>
+              <strong className="text-slate-900">2. Decidir onde agir no orçamento pessoal:</strong>{' '}
+              as contribuições em p.p. separam ruído de tendência — mostram se o aperto veio de
+              alimentação fora de casa, aluguel ou tarifa/combustível.
+            </li>
+            <li>
+              <strong className="text-slate-900">3. Qualificar o debate público com evidência:</strong>{' '}
+              substitui percepção subjetiva por uma série auditável do IBGE/Recife que pode ser
+              baixada em Excel e usada em aulas, pesquisas e discussões sobre permanência estudantil.
+            </li>
+          </ul>
         </div>
       </section>
 

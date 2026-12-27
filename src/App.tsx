@@ -8,12 +8,6 @@ import { BriefingView } from './components/BriefingView';
 import { LearnView } from './components/LearnView';
 import { MethodologyView } from './components/MethodologyView';
 import { exportIndexWorkbook } from './utils/excelExport';
-import {
-  getLocalImpactStats,
-  initAnalytics,
-  trackImpactEvent,
-  type LocalImpactStats,
-} from './utils/analytics';
 import { fmtDateBR } from './utils/format';
 
 const REPO_URL = 'https://github.com/pauloandresdf/quanto-custa-estudar';
@@ -23,7 +17,6 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabId>('inicio');
   const [profileId, setProfileId] = useState<ProfileId>('republica');
-  const [localStats, setLocalStats] = useState<LocalImpactStats>(() => getLocalImpactStats());
 
   useEffect(() => {
     fetch('./data/index_data.json')
@@ -36,21 +29,9 @@ export default function App() {
         if (loaded.metadata.default_profile) {
           setProfileId(loaded.metadata.default_profile);
         }
-        initAnalytics(loaded.config.analytics);
-        setLocalStats(trackImpactEvent('page_view', 'inicio'));
       })
       .catch((err: Error) => setError(`Não foi possível carregar a base de dados: ${err.message}`));
   }, []);
-
-  const handleSelectTab = (tab: TabId) => {
-    setActiveTab(tab);
-    setLocalStats(trackImpactEvent('page_view', tab));
-  };
-
-  const handleSelectProfile = (pid: ProfileId) => {
-    setProfileId(pid);
-    setLocalStats(trackImpactEvent('profile_switch', pid));
-  };
 
   if (error) {
     return (
@@ -83,7 +64,6 @@ export default function App() {
       label,
       `quanto-custa-estudar-recife-${activeProfile.id}-${slug}-${data.metadata.last_month}.xlsx`
     );
-    setLocalStats(trackImpactEvent('excel_download_slice', `${activeProfile.id}-${slug}`));
   };
 
   const handleExportFull = () => {
@@ -94,14 +74,13 @@ export default function App() {
       'Base Completa',
       `quanto-custa-estudar-recife-${activeProfile.id}-base-completa-${data.metadata.last_month}.xlsx`
     );
-    setLocalStats(trackImpactEvent('excel_download_full', activeProfile.id));
   };
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
       <Navbar
         activeTab={activeTab}
-        onSelectTab={handleSelectTab}
+        onSelectTab={setActiveTab}
         lastMonthLabel={data.latest.mes_label}
       />
 
@@ -110,36 +89,23 @@ export default function App() {
           <HomeView
             data={data}
             profile={activeProfile}
-            onSelectProfile={handleSelectProfile}
-            onNavigate={handleSelectTab}
+            onSelectProfile={setProfileId}
+            onNavigate={setActiveTab}
           />
         )}
         {activeTab === 'painel' && (
           <DashboardView
             data={data}
             profile={activeProfile}
-            onSelectProfile={handleSelectProfile}
+            onSelectProfile={setProfileId}
             onExportSlice={handleExportSlice}
             onExportFull={handleExportFull}
           />
         )}
         {activeTab === 'simulador' && <SimulatorView data={data} />}
-        {activeTab === 'briefings' && (
-          <BriefingView
-            data={data}
-            onPdfDownload={() =>
-              setLocalStats(trackImpactEvent('briefing_pdf_download', data.latest.mes_referencia))
-            }
-          />
-        )}
+        {activeTab === 'briefings' && <BriefingView data={data} />}
         {activeTab === 'aprenda' && <LearnView data={data} />}
-        {activeTab === 'metodologia' && (
-          <MethodologyView
-            data={data}
-            localStats={localStats}
-            onFeedbackClick={() => setLocalStats(trackImpactEvent('feedback_click', 'github-issue'))}
-          />
-        )}
+        {activeTab === 'metodologia' && <MethodologyView data={data} />}
       </main>
 
       <footer className="no-print border-t border-slate-200 bg-white">
@@ -170,15 +136,6 @@ export default function App() {
               className="font-medium text-teal-700 hover:underline"
             >
               Manual de Uso
-            </a>
-            <span>·</span>
-            <a
-              href={`${REPO_URL}/blob/main/docs/medicao-de-impacto.md`}
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium text-teal-700 hover:underline"
-            >
-              Impacto
             </a>
             <span>·</span>
             <a
