@@ -1,0 +1,3270 @@
+{
+  "metadata": {
+    "project": "Quanto Custa Estudar? — Observatório do Custo de Vida do Estudante no Recife",
+    "region": "Região Metropolitana do Recife (PE)",
+    "base_month": "2024-01",
+    "months_count": 36,
+    "first_month": "2023-12",
+    "last_month": "2026-11",
+    "last_month_label": "novembro 2026",
+    "collected_at_utc": "2026-12-27T21:25:22Z",
+    "collected_date": "2026-12-27"
+  },
+  "config": {
+    "weights": {
+      "moradia": 0.4,
+      "alimentacao": 0.35,
+      "transporte": 0.25
+    },
+    "transport_subweights": {
+      "onibus_urbano": 0.6,
+      "gasolina": 0.3,
+      "etanol": 0.1
+    },
+    "simulator_defaults": {
+      "moradia_brl": 950.0,
+      "alimentacao_brl": 700.0,
+      "transporte_modo": "onibus",
+      "passagens_por_semana": 10,
+      "tarifa_onibus_brl": 4.5,
+      "meia_estudante": true,
+      "km_por_semana": 80,
+      "consumo_km_por_litro": 12.0,
+      "preco_gasolina_brl": 6.29
+    }
+  },
+  "latest": {
+    "mes_referencia": "2026-11",
+    "mes_label": "novembro 2026",
+    "indice_geral": 115.657618,
+    "subindices": {
+      "moradia": 116.083985,
+      "alimentacao": 115.5843,
+      "transporte": 115.078078,
+      "ipca_geral": 113.09179,
+      "onibus_urbano": 108.438403,
+      "gasolina": 125.153529,
+      "etanol": 124.689773,
+      "alimentacao_domicilio": 113.930651,
+      "alimentacao_fora": 119.897072
+    },
+    "variacoes_pct": {
+      "1m": {
+        "geral": 0.216005,
+        "moradia": 0.33,
+        "alimentacao": 1.12,
+        "transporte": -1.207072,
+        "ipca_geral": 0.02
+      },
+      "3m": {
+        "geral": 1.664664,
+        "moradia": 2.507928,
+        "alimentacao": 2.672896,
+        "transporte": -1.016352,
+        "ipca_geral": 1.042609
+      },
+      "6m": {
+        "geral": 1.191432,
+        "moradia": 4.273765,
+        "alimentacao": 1.292487,
+        "transporte": -3.54566,
+        "ipca_geral": 0.557301
+      },
+      "12m": {
+        "geral": 6.805097,
+        "moradia": 7.389624,
+        "alimentacao": 6.920012,
+        "transporte": 5.716607,
+        "ipca_geral": 5.082361
+      }
+    },
+    "contribuicoes_pp": {
+      "1m": {
+        "moradia": 0.132336,
+        "alimentacao": 0.388249,
+        "transporte": -0.304581,
+        "total": 0.216005
+      },
+      "3m": {
+        "moradia": 0.998586,
+        "alimentacao": 0.92574,
+        "transporte": -0.259662,
+        "total": 1.664664
+      },
+      "6m": {
+        "moradia": 1.665089,
+        "alimentacao": 0.451633,
+        "transporte": -0.925289,
+        "total": 1.191432
+      },
+      "12m": {
+        "moradia": 2.950598,
+        "alimentacao": 2.417867,
+        "transporte": 1.436632,
+        "total": 6.805097
+      }
+    },
+    "top_contributor_abs_1m": "alimentacao",
+    "top_contributor_pos_1m": "alimentacao"
+  },
+  "sources": {
+    "ibge_sidra_7060": {
+      "name": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+      "url": "https://sidra.ibge.gov.br/tabela/7060",
+      "api_url": "https://apisidra.ibge.gov.br/values/t/7060/n7/2601/v/63/p/last%2036/c315/7169,7170,7171,7432,7448,7628,7657,7658",
+      "license": "Dados Públicos Oficiais — IBGE",
+      "frequency": "Mensal"
+    },
+    "grande_recife_tarifa": {
+      "name": "Grande Recife Consórcio de Transporte — Tarifa Bilhete Único (Anel A)",
+      "url": "https://www.granderecife.pe.gov.br/",
+      "note": "Referência nominal para o simulador (R$ 4,10 em 2024–jan/2026; R$ 4,50 a partir de fev/2026; meia-passagem VEM Estudante 50%). Na série do índice, capturada via subitem 5101001 (Ônibus urbano) do IPCA/IBGE RM Recife."
+    },
+    "anp_combustiveis": {
+      "name": "ANP — Série Histórica de Preços de Combustíveis (Recife)",
+      "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis",
+      "note": "Referência cruzada para preço médio da gasolina no simulador e conferência de tendência de combustíveis."
+    }
+  },
+  "revisions": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-27",
+      "description": "Lançamento da série inicial (36 meses: 2023-12 a 2026-11) com dados oficiais IBGE/IPCA RM Recife (Tabela SIDRA 7060), base 2024-01 = 100 e pesos iniciais Moradia 40% / Alimentação 35% / Transporte 25%."
+    }
+  ],
+  "series": [
+    {
+      "mes_referencia": "2023-12",
+      "mes_label": "dezembro 2023",
+      "indice_geral": 99.281592,
+      "subindices": {
+        "moradia": 99.9001,
+        "alimentacao": 99.137504,
+        "transporte": 98.493703,
+        "ipca_geral": 99.373944,
+        "onibus_urbano": 100.0,
+        "gasolina": 95.702938,
+        "etanol": 97.828214,
+        "alimentacao_domicilio": 98.853302,
+        "alimentacao_fora": 99.890121
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        },
+        "3m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        },
+        "6m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        },
+        "12m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        },
+        "3m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        },
+        "6m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        },
+        "12m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.21,
+        "moradia_aluguel": 0.0,
+        "alimentacao": 0.69,
+        "alimentacao_domicilio": 0.73,
+        "alimentacao_fora": 0.59,
+        "onibus_urbano": 0.0,
+        "gasolina": -3.68,
+        "etanol": -5.26
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2024-01",
+      "mes_label": "janeiro 2024",
+      "indice_geral": 100.0,
+      "subindices": {
+        "moradia": 100.0,
+        "alimentacao": 100.0,
+        "transporte": 100.0,
+        "ipca_geral": 100.0,
+        "onibus_urbano": 100.0,
+        "gasolina": 100.0,
+        "etanol": 100.0,
+        "alimentacao_domicilio": 100.0,
+        "alimentacao_fora": 100.0
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.723606,
+          "moradia": 0.1,
+          "alimentacao": 0.87,
+          "transporte": 1.529334,
+          "ipca_geral": 0.63
+        },
+        "3m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        },
+        "6m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        },
+        "12m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.040249,
+          "alimentacao": 0.304058,
+          "transporte": 0.379299,
+          "total": 0.723606
+        },
+        "3m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        },
+        "6m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        },
+        "12m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.63,
+        "moradia_aluguel": 0.1,
+        "alimentacao": 0.87,
+        "alimentacao_domicilio": 1.16,
+        "alimentacao_fora": 0.11,
+        "onibus_urbano": 0.0,
+        "gasolina": 4.49,
+        "etanol": 2.22
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2024-02",
+      "mes_label": "fevereiro 2024",
+      "indice_geral": 100.8295,
+      "subindices": {
+        "moradia": 100.51,
+        "alimentacao": 101.05,
+        "transporte": 101.032,
+        "ipca_geral": 100.74,
+        "onibus_urbano": 100.0,
+        "gasolina": 102.25,
+        "etanol": 103.57,
+        "alimentacao_domicilio": 101.18,
+        "alimentacao_fora": 100.7
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.8295,
+          "moradia": 0.51,
+          "alimentacao": 1.05,
+          "transporte": 1.032,
+          "ipca_geral": 0.74
+        },
+        "3m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        },
+        "6m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        },
+        "12m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.204,
+          "alimentacao": 0.3675,
+          "transporte": 0.258,
+          "total": 0.8295
+        },
+        "3m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        },
+        "6m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        },
+        "12m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.74,
+        "moradia_aluguel": 0.51,
+        "alimentacao": 1.05,
+        "alimentacao_domicilio": 1.18,
+        "alimentacao_fora": 0.7,
+        "onibus_urbano": 0.0,
+        "gasolina": 2.25,
+        "etanol": 3.57
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2024-03",
+      "mes_label": "março 2024",
+      "indice_geral": 101.588651,
+      "subindices": {
+        "moradia": 100.690918,
+        "alimentacao": 102.14134,
+        "transporte": 102.251261,
+        "ipca_geral": 101.072442,
+        "onibus_urbano": 98.79,
+        "gasolina": 106.472925,
+        "etanol": 110.353835,
+        "alimentacao_domicilio": 102.262626,
+        "alimentacao_fora": 101.83791
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.752906,
+          "moradia": 0.18,
+          "alimentacao": 1.08,
+          "transporte": 1.206807,
+          "ipca_geral": 0.33
+        },
+        "3m": {
+          "geral": 2.323754,
+          "moradia": 0.791609,
+          "alimentacao": 3.02997,
+          "transporte": 3.815024,
+          "ipca_geral": 1.709198
+        },
+        "6m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        },
+        "12m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.071772,
+          "alimentacao": 0.378827,
+          "transporte": 0.302308,
+          "total": 0.752906
+        },
+        "3m": {
+          "moradia": 0.318616,
+          "alimentacao": 1.05895,
+          "transporte": 0.946187,
+          "total": 2.323754
+        },
+        "6m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        },
+        "12m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.33,
+        "moradia_aluguel": 0.18,
+        "alimentacao": 1.08,
+        "alimentacao_domicilio": 1.07,
+        "alimentacao_fora": 1.13,
+        "onibus_urbano": -1.21,
+        "gasolina": 4.13,
+        "etanol": 6.55
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2024-04",
+      "mes_label": "abril 2024",
+      "indice_geral": 102.372659,
+      "subindices": {
+        "moradia": 100.811747,
+        "alimentacao": 103.234252,
+        "transporte": 103.663887,
+        "ipca_geral": 101.62834,
+        "onibus_urbano": 98.79,
+        "gasolina": 109.592582,
+        "etanol": 115.121121,
+        "alimentacao_domicilio": 103.75566,
+        "alimentacao_fora": 101.878645
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.771747,
+          "moradia": 0.12,
+          "alimentacao": 1.07,
+          "transporte": 1.381524,
+          "ipca_geral": 0.55
+        },
+        "3m": {
+          "geral": 2.372659,
+          "moradia": 0.811747,
+          "alimentacao": 3.234252,
+          "transporte": 3.663887,
+          "ipca_geral": 1.62834
+        },
+        "6m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        },
+        "12m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.047576,
+          "alimentacao": 0.376537,
+          "transporte": 0.347634,
+          "total": 0.771747
+        },
+        "3m": {
+          "moradia": 0.324699,
+          "alimentacao": 1.131988,
+          "transporte": 0.915972,
+          "total": 2.372659
+        },
+        "6m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        },
+        "12m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.55,
+        "moradia_aluguel": 0.12,
+        "alimentacao": 1.07,
+        "alimentacao_domicilio": 1.46,
+        "alimentacao_fora": 0.04,
+        "onibus_urbano": 0.0,
+        "gasolina": 2.93,
+        "etanol": 4.32
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2024-05",
+      "mes_label": "maio 2024",
+      "indice_geral": 102.984225,
+      "subindices": {
+        "moradia": 101.537592,
+        "alimentacao": 104.080773,
+        "transporte": 103.763672,
+        "ipca_geral": 102.065342,
+        "onibus_urbano": 98.79,
+        "gasolina": 108.628167,
+        "etanol": 119.012215,
+        "alimentacao_domicilio": 104.544203,
+        "alimentacao_fora": 102.887244
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.597392,
+          "moradia": 0.72,
+          "alimentacao": 0.82,
+          "transporte": 0.096258,
+          "ipca_geral": 0.43
+        },
+        "3m": {
+          "geral": 2.136999,
+          "moradia": 1.022378,
+          "alimentacao": 2.999281,
+          "transporte": 2.703769,
+          "ipca_geral": 1.315607
+        },
+        "6m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        },
+        "12m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.283609,
+          "alimentacao": 0.289415,
+          "transporte": 0.024368,
+          "total": 0.597392
+        },
+        "3m": {
+          "moradia": 0.407655,
+          "alimentacao": 1.052044,
+          "transporte": 0.6773,
+          "total": 2.136999
+        },
+        "6m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        },
+        "12m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.43,
+        "moradia_aluguel": 0.72,
+        "alimentacao": 0.82,
+        "alimentacao_domicilio": 0.76,
+        "alimentacao_fora": 0.99,
+        "onibus_urbano": 0.0,
+        "gasolina": -0.88,
+        "etanol": 3.38
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2024-06",
+      "mes_label": "junho 2024",
+      "indice_geral": 102.967511,
+      "subindices": {
+        "moradia": 101.639129,
+        "alimentacao": 104.080773,
+        "transporte": 103.534355,
+        "ipca_geral": 101.973483,
+        "onibus_urbano": 98.79,
+        "gasolina": 107.411532,
+        "etanol": 120.368954,
+        "alimentacao_domicilio": 104.554658,
+        "alimentacao_fora": 102.866666
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": -0.01623,
+          "moradia": 0.1,
+          "alimentacao": 0.0,
+          "transporte": -0.220999,
+          "ipca_geral": -0.09
+        },
+        "3m": {
+          "geral": 1.357297,
+          "moradia": 0.941705,
+          "alimentacao": 1.898774,
+          "transporte": 1.254844,
+          "ipca_geral": 0.891481
+        },
+        "6m": {
+          "geral": 3.712591,
+          "moradia": 1.740768,
+          "alimentacao": 4.986276,
+          "transporte": 5.11774,
+          "ipca_geral": 2.615916
+        },
+        "12m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.039438,
+          "alimentacao": 0.0,
+          "transporte": -0.055668,
+          "total": -0.01623
+        },
+        "3m": {
+          "moradia": 0.373353,
+          "alimentacao": 0.668186,
+          "transporte": 0.315757,
+          "total": 1.357297
+        },
+        "6m": {
+          "moradia": 0.700645,
+          "alimentacao": 1.742664,
+          "transporte": 1.269282,
+          "total": 3.712591
+        },
+        "12m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": -0.09,
+        "moradia_aluguel": 0.1,
+        "alimentacao": 0.0,
+        "alimentacao_domicilio": 0.01,
+        "alimentacao_fora": -0.02,
+        "onibus_urbano": 0.0,
+        "gasolina": -1.12,
+        "etanol": 1.14
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2024-07",
+      "mes_label": "julho 2024",
+      "indice_geral": 103.289189,
+      "subindices": {
+        "moradia": 102.421751,
+        "alimentacao": 103.029557,
+        "transporte": 105.040574,
+        "ipca_geral": 102.309996,
+        "onibus_urbano": 98.79,
+        "gasolina": 110.859442,
+        "etanol": 125.087417,
+        "alimentacao_domicilio": 102.934061,
+        "alimentacao_fora": 103.31928
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.312407,
+          "moradia": 0.77,
+          "alimentacao": -1.01,
+          "transporte": 1.454802,
+          "ipca_geral": 0.33
+        },
+        "3m": {
+          "geral": 0.895288,
+          "moradia": 1.59704,
+          "alimentacao": -0.198282,
+          "transporte": 1.32803,
+          "ipca_geral": 0.670734
+        },
+        "6m": {
+          "geral": 3.289189,
+          "moradia": 2.421751,
+          "alimentacao": 3.029557,
+          "transporte": 5.040574,
+          "ipca_geral": 2.309996
+        },
+        "12m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.304026,
+          "alimentacao": -0.357322,
+          "transporte": 0.365703,
+          "total": 0.312407
+        },
+        "3m": {
+          "moradia": 0.629076,
+          "alimentacao": -0.069983,
+          "transporte": 0.336195,
+          "total": 0.895288
+        },
+        "6m": {
+          "moradia": 0.9687,
+          "alimentacao": 1.060345,
+          "transporte": 1.260144,
+          "total": 3.289189
+        },
+        "12m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.33,
+        "moradia_aluguel": 0.77,
+        "alimentacao": -1.01,
+        "alimentacao_domicilio": -1.55,
+        "alimentacao_fora": 0.44,
+        "onibus_urbano": 0.0,
+        "gasolina": 3.21,
+        "etanol": 3.92
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2024-08",
+      "mes_label": "agosto 2024",
+      "indice_geral": 103.548999,
+      "subindices": {
+        "moradia": 103.200156,
+        "alimentacao": 102.524713,
+        "transporte": 105.541149,
+        "ipca_geral": 102.238379,
+        "onibus_urbano": 98.79,
+        "gasolina": 112.47799,
+        "etanol": 125.237522,
+        "alimentacao_domicilio": 102.172349,
+        "alimentacao_fora": 103.48459
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.251537,
+          "moradia": 0.76,
+          "alimentacao": -0.49,
+          "transporte": 0.476554,
+          "ipca_geral": -0.07
+        },
+        "3m": {
+          "geral": 0.548408,
+          "moradia": 1.637388,
+          "alimentacao": -1.495051,
+          "transporte": 1.713006,
+          "ipca_geral": 0.169535
+        },
+        "6m": {
+          "geral": 2.697126,
+          "moradia": 2.676506,
+          "alimentacao": 1.459389,
+          "transporte": 4.46309,
+          "ipca_geral": 1.487372
+        },
+        "12m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.301447,
+          "alimentacao": -0.171069,
+          "transporte": 0.121159,
+          "total": 0.251537
+        },
+        "3m": {
+          "moradia": 0.645755,
+          "alimentacao": -0.528839,
+          "transporte": 0.431493,
+          "total": 0.548408
+        },
+        "6m": {
+          "moradia": 1.06721,
+          "alimentacao": 0.511903,
+          "transporte": 1.118013,
+          "total": 2.697126
+        },
+        "12m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": -0.07,
+        "moradia_aluguel": 0.76,
+        "alimentacao": -0.49,
+        "alimentacao_domicilio": -0.74,
+        "alimentacao_fora": 0.16,
+        "onibus_urbano": 0.0,
+        "gasolina": 1.46,
+        "etanol": 0.12
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2024-09",
+      "mes_label": "setembro 2024",
+      "indice_geral": 103.255857,
+      "subindices": {
+        "moradia": 103.829677,
+        "alimentacao": 102.411935,
+        "transporte": 103.519237,
+        "ipca_geral": 102.412184,
+        "onibus_urbano": 98.79,
+        "gasolina": 107.821401,
+        "etanol": 118.988169,
+        "alimentacao_domicilio": 101.804528,
+        "alimentacao_fora": 104.053756
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": -0.283095,
+          "moradia": 0.61,
+          "alimentacao": -0.11,
+          "transporte": -1.915757,
+          "ipca_geral": 0.17
+        },
+        "3m": {
+          "geral": 0.280036,
+          "moradia": 2.155221,
+          "alimentacao": -1.603406,
+          "transporte": -0.014602,
+          "ipca_geral": 0.430211
+        },
+        "6m": {
+          "geral": 1.641134,
+          "moradia": 3.117221,
+          "alimentacao": 0.264922,
+          "transporte": 1.240059,
+          "ipca_geral": 1.325527
+        },
+        "12m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.243178,
+          "alimentacao": -0.038119,
+          "transporte": -0.488153,
+          "total": -0.283095
+        },
+        "3m": {
+          "moradia": 0.850966,
+          "alimentacao": -0.56726,
+          "transporte": -0.00367,
+          "total": 0.280036
+        },
+        "6m": {
+          "moradia": 1.23587,
+          "alimentacao": 0.093227,
+          "transporte": 0.312037,
+          "total": 1.641134
+        },
+        "12m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.17,
+        "moradia_aluguel": 0.61,
+        "alimentacao": -0.11,
+        "alimentacao_domicilio": -0.36,
+        "alimentacao_fora": 0.55,
+        "onibus_urbano": 0.0,
+        "gasolina": -4.14,
+        "etanol": -4.99
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2024-10",
+      "mes_label": "outubro 2024",
+      "indice_geral": 102.884625,
+      "subindices": {
+        "moradia": 103.84006,
+        "alimentacao": 103.200507,
+        "transporte": 100.913695,
+        "ipca_geral": 102.924245,
+        "onibus_urbano": 95.658357,
+        "gasolina": 107.346987,
+        "etanol": 113.14585,
+        "alimentacao_domicilio": 102.344092,
+        "alimentacao_fora": 105.520914
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": -0.359526,
+          "moradia": 0.01,
+          "alimentacao": 0.77,
+          "transporte": -2.516964,
+          "ipca_geral": 0.5
+        },
+        "3m": {
+          "geral": -0.39168,
+          "moradia": 1.384773,
+          "alimentacao": 0.165923,
+          "transporte": -3.928843,
+          "ipca_geral": 0.60038
+        },
+        "6m": {
+          "geral": 0.500101,
+          "moradia": 3.003928,
+          "alimentacao": -0.032688,
+          "transporte": -2.652989,
+          "ipca_geral": 1.275141
+        },
+        "12m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.004022,
+          "alimentacao": 0.267297,
+          "transporte": -0.630846,
+          "total": -0.359526
+        },
+        "3m": {
+          "moradia": 0.549258,
+          "alimentacao": 0.057927,
+          "transporte": -0.998865,
+          "total": -0.39168
+        },
+        "6m": {
+          "moradia": 1.183251,
+          "alimentacao": -0.011537,
+          "transporte": -0.671613,
+          "total": 0.500101
+        },
+        "12m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.5,
+        "moradia_aluguel": 0.01,
+        "alimentacao": 0.77,
+        "alimentacao_domicilio": 0.53,
+        "alimentacao_fora": 1.41,
+        "onibus_urbano": -3.17,
+        "gasolina": -0.44,
+        "etanol": -4.91
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2024-11",
+      "mes_label": "novembro 2024",
+      "indice_geral": 104.563558,
+      "subindices": {
+        "moradia": 104.77462,
+        "alimentacao": 104.273793,
+        "transporte": 104.631532,
+        "ipca_geral": 103.356527,
+        "onibus_urbano": 98.795951,
+        "gasolina": 112.92903,
+        "etanol": 114.752521,
+        "alimentacao_domicilio": 103.50058,
+        "alimentacao_fora": 106.365081
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 1.63186,
+          "moradia": 0.9,
+          "alimentacao": 1.04,
+          "transporte": 3.684174,
+          "ipca_geral": 0.42
+        },
+        "3m": {
+          "geral": 0.979787,
+          "moradia": 1.525642,
+          "alimentacao": 1.706008,
+          "transporte": -0.86186,
+          "ipca_geral": 1.093668
+        },
+        "6m": {
+          "geral": 1.533568,
+          "moradia": 3.18801,
+          "alimentacao": 0.185451,
+          "transporte": 0.836382,
+          "ipca_geral": 1.265057
+        },
+        "12m": {
+          "geral": null,
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "ipca_geral": null
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.363343,
+          "alimentacao": 0.365118,
+          "transporte": 0.903399,
+          "total": 1.63186
+        },
+        "3m": {
+          "moradia": 0.608201,
+          "alimentacao": 0.591196,
+          "transporte": -0.21961,
+          "total": 0.979787
+        },
+        "6m": {
+          "moradia": 1.257291,
+          "alimentacao": 0.065599,
+          "transporte": 0.210678,
+          "total": 1.533568
+        },
+        "12m": {
+          "moradia": null,
+          "alimentacao": null,
+          "transporte": null,
+          "total": null
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.42,
+        "moradia_aluguel": 0.9,
+        "alimentacao": 1.04,
+        "alimentacao_domicilio": 1.13,
+        "alimentacao_fora": 0.8,
+        "onibus_urbano": 3.28,
+        "gasolina": 5.2,
+        "etanol": 1.42
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2024-12",
+      "mes_label": "dezembro 2024",
+      "indice_geral": 105.313956,
+      "subindices": {
+        "moradia": 105.612817,
+        "alimentacao": 105.504223,
+        "transporte": 104.569403,
+        "ipca_geral": 103.707939,
+        "onibus_urbano": 98.795951,
+        "gasolina": 112.725758,
+        "etanol": 114.741046,
+        "alimentacao_domicilio": 104.752937,
+        "alimentacao_fora": 107.535097
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.717647,
+          "moradia": 0.8,
+          "alimentacao": 1.18,
+          "transporte": -0.059379,
+          "ipca_geral": 0.34
+        },
+        "3m": {
+          "geral": 1.993202,
+          "moradia": 1.717371,
+          "alimentacao": 3.01946,
+          "transporte": 1.014464,
+          "ipca_geral": 1.265235
+        },
+        "6m": {
+          "geral": 2.27882,
+          "moradia": 3.909605,
+          "alimentacao": 1.36764,
+          "transporte": 0.999714,
+          "ipca_geral": 1.700889
+        },
+        "12m": {
+          "geral": 6.076014,
+          "moradia": 5.71843,
+          "alimentacao": 6.42211,
+          "transporte": 6.168617,
+          "ipca_geral": 4.361299
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.320646,
+          "alimentacao": 0.411855,
+          "transporte": -0.014854,
+          "total": 0.717647
+        },
+        "3m": {
+          "moradia": 0.690766,
+          "alimentacao": 1.048174,
+          "transporte": 0.254263,
+          "total": 1.993202
+        },
+        "6m": {
+          "moradia": 1.543667,
+          "alimentacao": 0.483849,
+          "transporte": 0.251304,
+          "total": 2.27882
+        },
+        "12m": {
+          "moradia": 2.301622,
+          "alimentacao": 2.244476,
+          "transporte": 1.529916,
+          "total": 6.076014
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.34,
+        "moradia_aluguel": 0.8,
+        "alimentacao": 1.18,
+        "alimentacao_domicilio": 1.21,
+        "alimentacao_fora": 1.1,
+        "onibus_urbano": 0.0,
+        "gasolina": -0.18,
+        "etanol": -0.01
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2025-01",
+      "mes_label": "janeiro 2025",
+      "indice_geral": 106.412466,
+      "subindices": {
+        "moradia": 105.612817,
+        "alimentacao": 106.105597,
+        "transporte": 108.121519,
+        "ipca_geral": 103.832389,
+        "onibus_urbano": 102.411883,
+        "gasolina": 114.664641,
+        "etanol": 122.749971,
+        "alimentacao_domicilio": 105.350029,
+        "alimentacao_fora": 108.1588
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 1.043081,
+          "moradia": 0.0,
+          "alimentacao": 0.57,
+          "transporte": 3.396899,
+          "ipca_geral": 0.12
+        },
+        "3m": {
+          "geral": 3.428929,
+          "moradia": 1.7072,
+          "alimentacao": 2.814996,
+          "transporte": 7.142563,
+          "ipca_geral": 0.882342
+        },
+        "6m": {
+          "geral": 3.023818,
+          "moradia": 3.115614,
+          "alimentacao": 2.98559,
+          "transporte": 2.9331,
+          "ipca_geral": 1.48802
+        },
+        "12m": {
+          "geral": 6.412466,
+          "moradia": 5.612817,
+          "alimentacao": 6.105597,
+          "transporte": 8.121519,
+          "ipca_geral": 3.832389
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.0,
+          "alimentacao": 0.19986,
+          "transporte": 0.843221,
+          "total": 1.043081
+        },
+        "3m": {
+          "moradia": 0.689222,
+          "alimentacao": 0.988274,
+          "transporte": 1.751434,
+          "total": 3.428929
+        },
+        "6m": {
+          "moradia": 1.23578,
+          "alimentacao": 1.04233,
+          "transporte": 0.745708,
+          "total": 3.023818
+        },
+        "12m": {
+          "moradia": 2.245127,
+          "alimentacao": 2.136959,
+          "transporte": 2.03038,
+          "total": 6.412466
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.12,
+        "moradia_aluguel": 0.0,
+        "alimentacao": 0.57,
+        "alimentacao_domicilio": 0.57,
+        "alimentacao_fora": 0.58,
+        "onibus_urbano": 3.66,
+        "gasolina": 1.72,
+        "etanol": 6.98
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2025-02",
+      "mes_label": "fevereiro 2025",
+      "indice_geral": 107.550541,
+      "subindices": {
+        "moradia": 105.644501,
+        "alimentacao": 107.081769,
+        "transporte": 111.256486,
+        "ipca_geral": 105.286042,
+        "onibus_urbano": 103.620343,
+        "gasolina": 119.698418,
+        "etanol": 131.747544,
+        "alimentacao_domicilio": 106.582624,
+        "alimentacao_fora": 108.472461
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 1.069494,
+          "moradia": 0.03,
+          "alimentacao": 0.92,
+          "transporte": 2.899485,
+          "ipca_geral": 1.4
+        },
+        "3m": {
+          "geral": 2.856619,
+          "moradia": 0.83024,
+          "alimentacao": 2.692888,
+          "transporte": 6.331699,
+          "ipca_geral": 1.866854
+        },
+        "6m": {
+          "geral": 3.864395,
+          "moradia": 2.368548,
+          "alimentacao": 4.444837,
+          "transporte": 5.415269,
+          "ipca_geral": 2.980938
+        },
+        "12m": {
+          "geral": 6.665749,
+          "moradia": 5.108448,
+          "alimentacao": 5.969093,
+          "transporte": 10.120047,
+          "ipca_geral": 4.512649
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.01191,
+          "alimentacao": 0.321071,
+          "transporte": 0.736513,
+          "total": 1.069494
+        },
+        "3m": {
+          "moradia": 0.332766,
+          "alimentacao": 0.939899,
+          "transporte": 1.583954,
+          "total": 2.856619
+        },
+        "6m": {
+          "moradia": 0.944227,
+          "alimentacao": 1.540304,
+          "transporte": 1.379863,
+          "total": 3.864395
+        },
+        "12m": {
+          "moradia": 2.036904,
+          "alimentacao": 2.093751,
+          "transporte": 2.535093,
+          "total": 6.665749
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 1.4,
+        "moradia_aluguel": 0.03,
+        "alimentacao": 0.92,
+        "alimentacao_domicilio": 1.17,
+        "alimentacao_fora": 0.29,
+        "onibus_urbano": 1.18,
+        "gasolina": 4.39,
+        "etanol": 7.33
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2025-03",
+      "mes_label": "março 2025",
+      "indice_geral": 107.823021,
+      "subindices": {
+        "moradia": 105.676194,
+        "alimentacao": 107.767092,
+        "transporte": 111.336243,
+        "ipca_geral": 105.665072,
+        "onibus_urbano": 103.620343,
+        "gasolina": 120.416609,
+        "etanol": 130.390544,
+        "alimentacao_domicilio": 107.392652,
+        "alimentacao_fora": 108.797878
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.25335,
+          "moradia": 0.03,
+          "alimentacao": 0.64,
+          "transporte": 0.071688,
+          "ipca_geral": 0.36
+        },
+        "3m": {
+          "geral": 2.382462,
+          "moradia": 0.060009,
+          "alimentacao": 2.144814,
+          "transporte": 6.471148,
+          "ipca_geral": 1.887158
+        },
+        "6m": {
+          "geral": 4.423152,
+          "moradia": 1.77841,
+          "alimentacao": 5.229036,
+          "transporte": 7.551259,
+          "ipca_geral": 3.17627
+        },
+        "12m": {
+          "geral": 6.136876,
+          "moradia": 4.951069,
+          "alimentacao": 5.507811,
+          "transporte": 8.884958,
+          "ipca_geral": 4.543899
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.011787,
+          "alimentacao": 0.223024,
+          "transporte": 0.018539,
+          "total": 0.25335
+        },
+        "3m": {
+          "moradia": 0.024072,
+          "alimentacao": 0.752041,
+          "transporte": 1.606349,
+          "total": 2.382462
+        },
+        "6m": {
+          "moradia": 0.715317,
+          "alimentacao": 1.815204,
+          "transporte": 1.89263,
+          "total": 4.423152
+        },
+        "12m": {
+          "moradia": 1.962927,
+          "alimentacao": 1.938222,
+          "transporte": 2.235728,
+          "total": 6.136876
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.36,
+        "moradia_aluguel": 0.03,
+        "alimentacao": 0.64,
+        "alimentacao_domicilio": 0.76,
+        "alimentacao_fora": 0.3,
+        "onibus_urbano": 0.0,
+        "gasolina": 0.6,
+        "etanol": -1.03
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2025-04",
+      "mes_label": "abril 2025",
+      "indice_geral": 108.055019,
+      "subindices": {
+        "moradia": 105.803006,
+        "alimentacao": 108.456802,
+        "transporte": 111.095745,
+        "ipca_geral": 105.897535,
+        "onibus_urbano": 103.620343,
+        "gasolina": 119.862693,
+        "etanol": 129.647318,
+        "alimentacao_domicilio": 108.15514,
+        "alimentacao_fora": 109.298349
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.215166,
+          "moradia": 0.12,
+          "alimentacao": 0.64,
+          "transporte": -0.21601,
+          "ipca_geral": 0.22
+        },
+        "3m": {
+          "geral": 1.543572,
+          "moradia": 0.180081,
+          "alimentacao": 2.21591,
+          "transporte": 2.750818,
+          "ipca_geral": 1.988923
+        },
+        "6m": {
+          "geral": 5.025429,
+          "moradia": 1.890355,
+          "alimentacao": 5.093283,
+          "transporte": 10.08986,
+          "ipca_geral": 2.888814
+        },
+        "12m": {
+          "geral": 5.550662,
+          "moradia": 4.951069,
+          "alimentacao": 5.058931,
+          "transporte": 7.169188,
+          "ipca_geral": 4.200791
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.047044,
+          "alimentacao": 0.223884,
+          "transporte": -0.055762,
+          "total": 0.215166
+        },
+        "3m": {
+          "moradia": 0.071491,
+          "alimentacao": 0.773332,
+          "transporte": 0.69875,
+          "total": 1.543572
+        },
+        "6m": {
+          "moradia": 0.763164,
+          "alimentacao": 1.788122,
+          "transporte": 2.474143,
+          "total": 5.025429
+        },
+        "12m": {
+          "moradia": 1.950231,
+          "alimentacao": 1.785528,
+          "transporte": 1.814903,
+          "total": 5.550662
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.22,
+        "moradia_aluguel": 0.12,
+        "alimentacao": 0.64,
+        "alimentacao_domicilio": 0.71,
+        "alimentacao_fora": 0.46,
+        "onibus_urbano": 0.0,
+        "gasolina": -0.46,
+        "etanol": -0.57
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2025-05",
+      "mes_label": "maio 2025",
+      "indice_geral": 108.07941,
+      "subindices": {
+        "moradia": 105.803006,
+        "alimentacao": 109.335302,
+        "transporte": 109.96341,
+        "ipca_geral": 106.490561,
+        "onibus_urbano": 103.620343,
+        "gasolina": 116.230853,
+        "etanol": 129.219482,
+        "alimentacao_domicilio": 109.042012,
+        "alimentacao_fora": 110.150876
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.022573,
+          "moradia": 0.0,
+          "alimentacao": 0.81,
+          "transporte": -1.019243,
+          "ipca_geral": 0.56
+        },
+        "3m": {
+          "geral": 0.49174,
+          "moradia": 0.150036,
+          "alimentacao": 2.104497,
+          "transporte": -1.162248,
+          "ipca_geral": 1.144044
+        },
+        "6m": {
+          "geral": 3.362407,
+          "moradia": 0.981522,
+          "alimentacao": 4.854057,
+          "transporte": 5.095862,
+          "ipca_geral": 3.032256
+        },
+        "12m": {
+          "geral": 4.94754,
+          "moradia": 4.200823,
+          "alimentacao": 5.04851,
+          "transporte": 5.974864,
+          "ipca_geral": 4.335672
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.0,
+          "alimentacao": 0.284554,
+          "transporte": -0.261981,
+          "total": 0.022573
+        },
+        "3m": {
+          "moradia": 0.058951,
+          "alimentacao": 0.733364,
+          "transporte": -0.300574,
+          "total": 0.49174
+        },
+        "6m": {
+          "moradia": 0.393401,
+          "alimentacao": 1.694212,
+          "transporte": 1.274794,
+          "total": 3.362407
+        },
+        "12m": {
+          "moradia": 1.656725,
+          "alimentacao": 1.785793,
+          "transporte": 1.505021,
+          "total": 4.94754
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.56,
+        "moradia_aluguel": 0.0,
+        "alimentacao": 0.81,
+        "alimentacao_domicilio": 0.82,
+        "alimentacao_fora": 0.78,
+        "onibus_urbano": 0.0,
+        "gasolina": -3.03,
+        "etanol": -0.33
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2025-06",
+      "mes_label": "junho 2025",
+      "indice_geral": 108.339965,
+      "subindices": {
+        "moradia": 105.803006,
+        "alimentacao": 108.963562,
+        "transporte": 111.526062,
+        "ipca_geral": 106.84198,
+        "onibus_urbano": 103.620343,
+        "gasolina": 120.728987,
+        "etanol": 131.351603,
+        "alimentacao_domicilio": 108.46409,
+        "alimentacao_fora": 110.327117
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.241077,
+          "moradia": 0.0,
+          "alimentacao": -0.34,
+          "transporte": 1.421066,
+          "ipca_geral": 0.33
+        },
+        "3m": {
+          "geral": 0.479437,
+          "moradia": 0.12,
+          "alimentacao": 1.110236,
+          "transporte": 0.170492,
+          "ipca_geral": 1.11381
+        },
+        "6m": {
+          "geral": 2.873322,
+          "moradia": 0.180081,
+          "alimentacao": 3.278862,
+          "transporte": 6.652672,
+          "ipca_geral": 3.021987
+        },
+        "12m": {
+          "geral": 5.21762,
+          "moradia": 4.096726,
+          "alimentacao": 4.691345,
+          "transporte": 7.718894,
+          "ipca_geral": 4.774277
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.0,
+          "alimentacao": -0.120383,
+          "transporte": 0.361459,
+          "total": 0.241077
+        },
+        "3m": {
+          "moradia": 0.047044,
+          "alimentacao": 0.388381,
+          "transporte": 0.044012,
+          "total": 0.479437
+        },
+        "6m": {
+          "moradia": 0.072237,
+          "alimentacao": 1.149675,
+          "transporte": 1.65141,
+          "total": 2.873322
+        },
+        "12m": {
+          "moradia": 1.61755,
+          "alimentacao": 1.659723,
+          "transporte": 1.940347,
+          "total": 5.21762
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.33,
+        "moradia_aluguel": 0.0,
+        "alimentacao": -0.34,
+        "alimentacao_domicilio": -0.53,
+        "alimentacao_fora": 0.16,
+        "onibus_urbano": 0.0,
+        "gasolina": 3.87,
+        "etanol": 1.65
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2025-07",
+      "mes_label": "julho 2025",
+      "indice_geral": 108.139343,
+      "subindices": {
+        "moradia": 105.982871,
+        "alimentacao": 108.811013,
+        "transporte": 110.649359,
+        "ipca_geral": 107.183874,
+        "onibus_urbano": 103.620343,
+        "gasolina": 118.362699,
+        "etanol": 129.683438,
+        "alimentacao_domicilio": 107.856691,
+        "alimentacao_fora": 111.375225
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": -0.185178,
+          "moradia": 0.17,
+          "alimentacao": -0.14,
+          "transporte": -0.786097,
+          "ipca_geral": 0.32
+        },
+        "3m": {
+          "geral": 0.078037,
+          "moradia": 0.17,
+          "alimentacao": 0.326592,
+          "transporte": -0.401803,
+          "ipca_geral": 1.214702
+        },
+        "6m": {
+          "geral": 1.622814,
+          "moradia": 0.350387,
+          "alimentacao": 2.549739,
+          "transporte": 2.337962,
+          "ipca_geral": 3.227784
+        },
+        "12m": {
+          "geral": 4.695703,
+          "moradia": 3.476918,
+          "alimentacao": 5.611453,
+          "transporte": 5.339637,
+          "ipca_geral": 4.763834
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.066408,
+          "alimentacao": -0.049282,
+          "transporte": -0.202304,
+          "total": -0.185178
+        },
+        "3m": {
+          "moradia": 0.066583,
+          "alimentacao": 0.114732,
+          "transporte": -0.103278,
+          "total": 0.078037
+        },
+        "6m": {
+          "moradia": 0.139102,
+          "alimentacao": 0.889835,
+          "transporte": 0.593878,
+          "total": 1.622814
+        },
+        "12m": {
+          "moradia": 1.379087,
+          "alimentacao": 1.959072,
+          "transporte": 1.357544,
+          "total": 4.695703
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.32,
+        "moradia_aluguel": 0.17,
+        "alimentacao": -0.14,
+        "alimentacao_domicilio": -0.56,
+        "alimentacao_fora": 0.95,
+        "onibus_urbano": 0.0,
+        "gasolina": -1.96,
+        "etanol": -1.27
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2025-08",
+      "mes_label": "agosto 2025",
+      "indice_geral": 107.84213,
+      "subindices": {
+        "moradia": 106.353811,
+        "alimentacao": 108.234314,
+        "transporte": 109.674381,
+        "ipca_geral": 106.926633,
+        "onibus_urbano": 103.620343,
+        "gasolina": 115.687702,
+        "etanol": 127.958648,
+        "alimentacao_domicilio": 106.864409,
+        "alimentacao_fora": 111.887551
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": -0.274843,
+          "moradia": 0.35,
+          "alimentacao": -0.53,
+          "transporte": -0.881142,
+          "ipca_geral": -0.24
+        },
+        "3m": {
+          "geral": -0.219543,
+          "moradia": 0.520595,
+          "alimentacao": -1.006983,
+          "transporte": -0.262841,
+          "ipca_geral": 0.409493
+        },
+        "6m": {
+          "geral": 0.271118,
+          "moradia": 0.671412,
+          "alimentacao": 1.076323,
+          "transporte": -1.422034,
+          "ipca_geral": 1.558223
+        },
+        "12m": {
+          "geral": 4.14599,
+          "moradia": 3.055863,
+          "alimentacao": 5.569,
+          "transporte": 3.916228,
+          "ipca_geral": 4.585611
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.137208,
+          "alimentacao": -0.186652,
+          "transporte": -0.225399,
+          "total": -0.274843
+        },
+        "3m": {
+          "moradia": 0.203852,
+          "alimentacao": -0.356539,
+          "transporte": -0.066856,
+          "total": -0.219543
+        },
+        "6m": {
+          "moradia": 0.263805,
+          "alimentacao": 0.375071,
+          "transporte": -0.367758,
+          "total": 0.271118
+        },
+        "12m": {
+          "moradia": 1.218227,
+          "alimentacao": 1.92987,
+          "transporte": 0.997893,
+          "total": 4.14599
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": -0.24,
+        "moradia_aluguel": 0.35,
+        "alimentacao": -0.53,
+        "alimentacao_domicilio": -0.92,
+        "alimentacao_fora": 0.46,
+        "onibus_urbano": 0.0,
+        "gasolina": -2.26,
+        "etanol": -1.33
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2025-09",
+      "mes_label": "setembro 2025",
+      "indice_geral": 108.29403,
+      "subindices": {
+        "moradia": 107.215277,
+        "alimentacao": 107.844671,
+        "transporte": 110.649138,
+        "ipca_geral": 107.525422,
+        "onibus_urbano": 103.620343,
+        "gasolina": 118.672445,
+        "etanol": 128.751992,
+        "alimentacao_domicilio": 106.062926,
+        "alimentacao_fora": 112.558876
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.419039,
+          "moradia": 0.81,
+          "alimentacao": -0.36,
+          "transporte": 0.888774,
+          "ipca_geral": 0.56
+        },
+        "3m": {
+          "geral": -0.042398,
+          "moradia": 1.334812,
+          "alimentacao": -1.026849,
+          "transporte": -0.786295,
+          "ipca_geral": 0.639676
+        },
+        "6m": {
+          "geral": 0.436836,
+          "moradia": 1.456414,
+          "alimentacao": 0.071987,
+          "transporte": -0.617144,
+          "ipca_geral": 1.760611
+        },
+        "12m": {
+          "geral": 4.879309,
+          "moradia": 3.260725,
+          "alimentacao": 5.304787,
+          "transporte": 6.887513,
+          "ipca_geral": 4.992802
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.319529,
+          "alimentacao": -0.126458,
+          "transporte": 0.225969,
+          "total": 0.419039
+        },
+        "3m": {
+          "moradia": 0.521422,
+          "alimentacao": -0.361466,
+          "transporte": -0.202355,
+          "total": -0.042398
+        },
+        "6m": {
+          "moradia": 0.570966,
+          "alimentacao": 0.025182,
+          "transporte": -0.159313,
+          "total": 0.436836
+        },
+        "12m": {
+          "moradia": 1.311538,
+          "alimentacao": 1.841501,
+          "transporte": 1.72627,
+          "total": 4.879309
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.56,
+        "moradia_aluguel": 0.81,
+        "alimentacao": -0.36,
+        "alimentacao_domicilio": -0.75,
+        "alimentacao_fora": 0.6,
+        "onibus_urbano": 0.0,
+        "gasolina": 2.58,
+        "etanol": 0.62
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2025-10",
+      "mes_label": "outubro 2025",
+      "indice_geral": 108.56812,
+      "subindices": {
+        "moradia": 107.783518,
+        "alimentacao": 107.855455,
+        "transporte": 110.821215,
+        "ipca_geral": 107.708216,
+        "onibus_urbano": 103.620343,
+        "gasolina": 120.357593,
+        "etanol": 125.417315,
+        "alimentacao_domicilio": 105.861407,
+        "alimentacao_fora": 113.12167
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.253098,
+          "moradia": 0.53,
+          "alimentacao": 0.01,
+          "transporte": 0.155516,
+          "ipca_geral": 0.17
+        },
+        "3m": {
+          "geral": 0.396505,
+          "moradia": 1.698998,
+          "alimentacao": -0.878181,
+          "transporte": 0.155316,
+          "ipca_geral": 0.489198
+        },
+        "6m": {
+          "geral": 0.474852,
+          "moradia": 1.871886,
+          "alimentacao": -0.554457,
+          "transporte": -0.247111,
+          "ipca_geral": 1.709842
+        },
+        "12m": {
+          "geral": 5.524144,
+          "moradia": 3.797627,
+          "alimentacao": 4.510586,
+          "transporte": 9.817815,
+          "ipca_geral": 4.64805
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.209888,
+          "alimentacao": 0.003485,
+          "transporte": 0.039724,
+          "total": 0.253098
+        },
+        "3m": {
+          "moradia": 0.666047,
+          "alimentacao": -0.309272,
+          "transporte": 0.03973,
+          "total": 0.396505
+        },
+        "6m": {
+          "moradia": 0.733149,
+          "alimentacao": -0.194782,
+          "transporte": -0.063516,
+          "total": 0.474852
+        },
+        "12m": {
+          "moradia": 1.533157,
+          "alimentacao": 1.583552,
+          "transporte": 2.407435,
+          "total": 5.524144
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.17,
+        "moradia_aluguel": 0.53,
+        "alimentacao": 0.01,
+        "alimentacao_domicilio": -0.19,
+        "alimentacao_fora": 0.5,
+        "onibus_urbano": 0.0,
+        "gasolina": 1.42,
+        "etanol": -2.59
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2025-11",
+      "mes_label": "novembro 2025",
+      "indice_geral": 108.288482,
+      "subindices": {
+        "moradia": 108.09609,
+        "alimentacao": 108.103523,
+        "transporte": 108.855251,
+        "ipca_geral": 107.622049,
+        "onibus_urbano": 103.620343,
+        "gasolina": 116.831116,
+        "etanol": 116.337102,
+        "alimentacao_domicilio": 106.009613,
+        "alimentacao_fora": 113.630718
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": -0.25757,
+          "moradia": 0.29,
+          "alimentacao": 0.23,
+          "transporte": -1.773997,
+          "ipca_geral": -0.08
+        },
+        "3m": {
+          "geral": 0.413894,
+          "moradia": 1.638191,
+          "alimentacao": -0.120841,
+          "transporte": -0.746875,
+          "ipca_geral": 0.650367
+        },
+        "6m": {
+          "geral": 0.193442,
+          "moradia": 2.167315,
+          "alimentacao": -1.126607,
+          "transporte": -1.007753,
+          "ipca_geral": 1.062524
+        },
+        "12m": {
+          "geral": 3.562353,
+          "moradia": 3.170109,
+          "alimentacao": 3.672764,
+          "transporte": 4.036755,
+          "ipca_geral": 4.126998
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.115162,
+          "alimentacao": 0.079972,
+          "transporte": -0.452703,
+          "total": -0.25757
+        },
+        "3m": {
+          "moradia": 0.646233,
+          "alimentacao": -0.042448,
+          "transporte": -0.189891,
+          "total": 0.413894
+        },
+        "6m": {
+          "moradia": 0.848666,
+          "alimentacao": -0.398894,
+          "transporte": -0.25633,
+          "total": 0.193442
+        },
+        "12m": {
+          "moradia": 1.270603,
+          "alimentacao": 1.281905,
+          "transporte": 1.009845,
+          "total": 3.562353
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": -0.08,
+        "moradia_aluguel": 0.29,
+        "alimentacao": 0.23,
+        "alimentacao_domicilio": 0.14,
+        "alimentacao_fora": 0.45,
+        "onibus_urbano": 0.0,
+        "gasolina": -2.93,
+        "etanol": -7.24
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2025-12",
+      "mes_label": "dezembro 2025",
+      "indice_geral": 108.903121,
+      "subindices": {
+        "moradia": 108.247425,
+        "alimentacao": 109.065644,
+        "transporte": 109.724704,
+        "ipca_geral": 108.203208,
+        "onibus_urbano": 103.620343,
+        "gasolina": 118.992491,
+        "etanol": 118.547507,
+        "alimentacao_domicilio": 106.995502,
+        "alimentacao_fora": 114.528401
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.567595,
+          "moradia": 0.14,
+          "alimentacao": 0.89,
+          "transporte": 0.798724,
+          "ipca_geral": 0.54
+        },
+        "3m": {
+          "geral": 0.562442,
+          "moradia": 0.962687,
+          "alimentacao": 1.132159,
+          "transporte": -0.835465,
+          "ipca_geral": 0.630349
+        },
+        "6m": {
+          "geral": 0.519805,
+          "moradia": 2.310349,
+          "alimentacao": 0.093685,
+          "transporte": -1.61519,
+          "ipca_geral": 1.274057
+        },
+        "12m": {
+          "geral": 3.408063,
+          "moradia": 2.494591,
+          "alimentacao": 3.375619,
+          "transporte": 4.930029,
+          "ipca_geral": 4.334546
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.055901,
+          "alimentacao": 0.310968,
+          "transporte": 0.200726,
+          "total": 0.567595
+        },
+        "3m": {
+          "moradia": 0.381239,
+          "alimentacao": 0.394611,
+          "transporte": -0.213408,
+          "total": 0.562442
+        },
+        "6m": {
+          "moradia": 0.902499,
+          "alimentacao": 0.032978,
+          "transporte": -0.415673,
+          "total": 0.519805
+        },
+        "12m": {
+          "moradia": 1.000668,
+          "alimentacao": 1.183601,
+          "transporte": 1.223794,
+          "total": 3.408063
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.54,
+        "moradia_aluguel": 0.14,
+        "alimentacao": 0.89,
+        "alimentacao_domicilio": 0.93,
+        "alimentacao_fora": 0.79,
+        "onibus_urbano": 0.0,
+        "gasolina": 1.85,
+        "etanol": 1.9
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2026-01",
+      "mes_label": "janeiro 2026",
+      "indice_geral": 110.055175,
+      "subindices": {
+        "moradia": 109.914435,
+        "alimentacao": 109.054738,
+        "transporte": 111.680973,
+        "ipca_geral": 108.506177,
+        "onibus_urbano": 103.620343,
+        "gasolina": 122.371878,
+        "etanol": 127.972033,
+        "alimentacao_domicilio": 106.877807,
+        "alimentacao_fora": 114.803269
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 1.057871,
+          "moradia": 1.54,
+          "alimentacao": -0.01,
+          "transporte": 1.782888,
+          "ipca_geral": 0.28
+        },
+        "3m": {
+          "geral": 1.369698,
+          "moradia": 1.977034,
+          "alimentacao": 1.111935,
+          "transporte": 0.775806,
+          "ipca_geral": 0.740855
+        },
+        "6m": {
+          "geral": 1.771633,
+          "moradia": 3.709622,
+          "alimentacao": 0.223989,
+          "transporte": 0.932327,
+          "ipca_geral": 1.233677
+        },
+        "12m": {
+          "geral": 3.423198,
+          "moradia": 4.073007,
+          "alimentacao": 2.779439,
+          "transporte": 3.292086,
+          "ipca_geral": 4.501282
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.612291,
+          "alimentacao": -0.003505,
+          "transporte": 0.449085,
+          "total": 1.057871
+        },
+        "3m": {
+          "moradia": 0.785099,
+          "alimentacao": 0.386623,
+          "transporte": 0.197976,
+          "total": 1.369698
+        },
+        "6m": {
+          "moradia": 1.454258,
+          "alimentacao": 0.078883,
+          "transporte": 0.238492,
+          "total": 1.771633
+        },
+        "12m": {
+          "moradia": 1.61696,
+          "alimentacao": 0.969998,
+          "transporte": 0.83624,
+          "total": 3.423198
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.28,
+        "moradia_aluguel": 1.54,
+        "alimentacao": -0.01,
+        "alimentacao_domicilio": -0.11,
+        "alimentacao_fora": 0.24,
+        "onibus_urbano": 0.0,
+        "gasolina": 2.84,
+        "etanol": 7.95
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2026-02",
+      "mes_label": "fevereiro 2026",
+      "indice_geral": 111.191288,
+      "subindices": {
+        "moradia": 109.914435,
+        "alimentacao": 109.67635,
+        "transporte": 115.355166,
+        "ipca_geral": 109.298272,
+        "onibus_urbano": 108.200362,
+        "gasolina": 122.396353,
+        "etanol": 137.160425,
+        "alimentacao_domicilio": 107.444259,
+        "alimentacao_fora": 115.572451
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 1.032312,
+          "moradia": 0.0,
+          "alimentacao": 0.57,
+          "transporte": 3.289901,
+          "ipca_geral": 0.73
+        },
+        "3m": {
+          "geral": 2.680623,
+          "moradia": 1.682156,
+          "alimentacao": 1.454926,
+          "transporte": 5.971154,
+          "ipca_geral": 1.557509
+        },
+        "6m": {
+          "geral": 3.105612,
+          "moradia": 3.347904,
+          "alimentacao": 1.332327,
+          "transporte": 5.179682,
+          "ipca_geral": 2.218006
+        },
+        "12m": {
+          "geral": 3.38515,
+          "moradia": 4.041795,
+          "alimentacao": 2.42299,
+          "transporte": 3.683992,
+          "ipca_geral": 3.81079
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.0,
+          "alimentacao": 0.197686,
+          "transporte": 0.834625,
+          "total": 1.032312
+        },
+        "3m": {
+          "moradia": 0.671667,
+          "alimentacao": 0.508355,
+          "transporte": 1.500602,
+          "total": 2.680623
+        },
+        "6m": {
+          "moradia": 1.32068,
+          "alimentacao": 0.46801,
+          "transporte": 1.316921,
+          "total": 3.105612
+        },
+        "12m": {
+          "moradia": 1.588066,
+          "alimentacao": 0.84435,
+          "transporte": 0.952733,
+          "total": 3.38515
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.73,
+        "moradia_aluguel": 0.0,
+        "alimentacao": 0.57,
+        "alimentacao_domicilio": 0.53,
+        "alimentacao_fora": 0.67,
+        "onibus_urbano": 4.42,
+        "gasolina": 0.02,
+        "etanol": 7.18
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2026-03",
+      "mes_label": "março 2026",
+      "indice_geral": 112.861055,
+      "subindices": {
+        "moradia": 109.980384,
+        "alimentacao": 111.244721,
+        "transporte": 119.732997,
+        "ipca_geral": 110.500553,
+        "onibus_urbano": 108.438403,
+        "gasolina": 132.151342,
+        "etanol": 150.24553,
+        "alimentacao_domicilio": 109.474956,
+        "alimentacao_fora": 115.907611
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 1.501707,
+          "moradia": 0.06,
+          "alimentacao": 1.43,
+          "transporte": 3.795089,
+          "ipca_geral": 1.1
+        },
+        "3m": {
+          "geral": 3.634362,
+          "moradia": 1.600924,
+          "alimentacao": 1.99795,
+          "transporte": 9.121276,
+          "ipca_geral": 2.123176
+        },
+        "6m": {
+          "geral": 4.217246,
+          "moradia": 2.579023,
+          "alimentacao": 3.152729,
+          "transporte": 8.209607,
+          "ipca_geral": 2.766909
+        },
+        "12m": {
+          "geral": 4.672504,
+          "moradia": 4.072998,
+          "alimentacao": 3.226986,
+          "transporte": 7.541798,
+          "ipca_geral": 4.576234
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.023724,
+          "alimentacao": 0.493681,
+          "transporte": 0.984302,
+          "total": 1.501707
+        },
+        "3m": {
+          "moradia": 0.636514,
+          "alimentacao": 0.700326,
+          "transporte": 2.297522,
+          "total": 3.634362
+        },
+        "6m": {
+          "moradia": 1.021333,
+          "alimentacao": 1.098877,
+          "transporte": 2.097036,
+          "total": 4.217246
+        },
+        "12m": {
+          "moradia": 1.596761,
+          "alimentacao": 1.128859,
+          "transporte": 1.946884,
+          "total": 4.672504
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 1.1,
+        "moradia_aluguel": 0.06,
+        "alimentacao": 1.43,
+        "alimentacao_domicilio": 1.89,
+        "alimentacao_fora": 0.29,
+        "onibus_urbano": 0.22,
+        "gasolina": 7.97,
+        "etanol": 9.54
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2026-04",
+      "mes_label": "abril 2026",
+      "indice_geral": 113.755548,
+      "subindices": {
+        "moradia": 110.56328,
+        "alimentacao": 112.279297,
+        "transporte": 120.92993,
+        "ipca_geral": 111.406658,
+        "onibus_urbano": 108.438403,
+        "gasolina": 135.309759,
+        "etanol": 152.739606,
+        "alimentacao_domicilio": 110.930973,
+        "alimentacao_fora": 115.838066
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.792561,
+          "moradia": 0.53,
+          "alimentacao": 0.93,
+          "transporte": 0.999668,
+          "ipca_geral": 0.82
+        },
+        "3m": {
+          "geral": 3.362289,
+          "moradia": 0.590318,
+          "alimentacao": 2.956827,
+          "transporte": 8.281587,
+          "ipca_geral": 2.673102
+        },
+        "6m": {
+          "geral": 4.77804,
+          "moradia": 2.579023,
+          "alimentacao": 4.10164,
+          "transporte": 9.121642,
+          "ipca_geral": 3.43376
+        },
+        "12m": {
+          "geral": 5.27558,
+          "moradia": 4.499186,
+          "alimentacao": 3.524441,
+          "transporte": 8.85199,
+          "ipca_geral": 5.202314
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.206589,
+          "alimentacao": 0.320838,
+          "transporte": 0.265134,
+          "total": 0.792561
+        },
+        "3m": {
+          "moradia": 0.235825,
+          "alimentacao": 1.025482,
+          "transporte": 2.100982,
+          "total": 3.362289
+        },
+        "6m": {
+          "moradia": 1.024154,
+          "alimentacao": 1.42615,
+          "transporte": 2.327736,
+          "total": 4.77804
+        },
+        "12m": {
+          "moradia": 1.762167,
+          "alimentacao": 1.238141,
+          "transporte": 2.275273,
+          "total": 5.27558
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.82,
+        "moradia_aluguel": 0.53,
+        "alimentacao": 0.93,
+        "alimentacao_domicilio": 1.33,
+        "alimentacao_fora": -0.06,
+        "onibus_urbano": 0.0,
+        "gasolina": 2.39,
+        "etanol": 1.66
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2026-05",
+      "mes_label": "maio 2026",
+      "indice_geral": 114.29586,
+      "subindices": {
+        "moradia": 111.326166,
+        "alimentacao": 114.10945,
+        "transporte": 119.308346,
+        "ipca_geral": 112.465021,
+        "onibus_urbano": 108.438403,
+        "gasolina": 131.30459,
+        "etanol": 148.539267,
+        "alimentacao_domicilio": 113.116313,
+        "alimentacao_fora": 116.741603
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.474976,
+          "moradia": 0.69,
+          "alimentacao": 1.63,
+          "transporte": -1.340929,
+          "ipca_geral": 0.95
+        },
+        "3m": {
+          "geral": 2.792101,
+          "moradia": 1.284391,
+          "alimentacao": 4.041984,
+          "transporte": 3.426964,
+          "ipca_geral": 2.897346
+        },
+        "6m": {
+          "geral": 5.547569,
+          "moradia": 2.988153,
+          "alimentacao": 5.555718,
+          "transporte": 9.602747,
+          "ipca_geral": 4.499981
+        },
+        "12m": {
+          "geral": 5.751743,
+          "moradia": 5.22023,
+          "alimentacao": 4.36652,
+          "transporte": 8.498223,
+          "ipca_geral": 5.610318
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.268255,
+          "alimentacao": 0.563096,
+          "transporte": -0.356375,
+          "total": 0.474976
+        },
+        "3m": {
+          "moradia": 0.507857,
+          "alimentacao": 1.39542,
+          "transporte": 0.888824,
+          "total": 2.792101
+        },
+        "6m": {
+          "moradia": 1.193137,
+          "alimentacao": 1.94118,
+          "transporte": 2.413252,
+          "total": 5.547569
+        },
+        "12m": {
+          "moradia": 2.044112,
+          "alimentacao": 1.546041,
+          "transporte": 2.16159,
+          "total": 5.751743
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.95,
+        "moradia_aluguel": 0.69,
+        "alimentacao": 1.63,
+        "alimentacao_domicilio": 1.97,
+        "alimentacao_fora": 0.78,
+        "onibus_urbano": 0.0,
+        "gasolina": -2.96,
+        "etanol": -2.75
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2026-06",
+      "mes_label": "junho 2026",
+      "indice_geral": 114.507849,
+      "subindices": {
+        "moradia": 113.051722,
+        "alimentacao": 113.881231,
+        "transporte": 117.714918,
+        "ipca_geral": 112.420035,
+        "onibus_urbano": 108.438403,
+        "gasolina": 128.691629,
+        "etanol": 140.443877,
+        "alimentacao_domicilio": 112.40368,
+        "alimentacao_fora": 117.768929
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.185474,
+          "moradia": 1.55,
+          "alimentacao": -0.2,
+          "transporte": -1.335554,
+          "ipca_geral": -0.04
+        },
+        "3m": {
+          "geral": 1.459134,
+          "moradia": 2.792624,
+          "alimentacao": 2.370009,
+          "transporte": -1.685483,
+          "ipca_geral": 1.737079
+        },
+        "6m": {
+          "geral": 5.146526,
+          "moradia": 4.438255,
+          "alimentacao": 4.41531,
+          "transporte": 7.282056,
+          "ipca_geral": 3.897137
+        },
+        "12m": {
+          "geral": 5.693083,
+          "moradia": 6.851144,
+          "alimentacao": 4.513132,
+          "transporte": 5.549246,
+          "ipca_geral": 5.220846
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.603891,
+          "alimentacao": -0.069886,
+          "transporte": -0.348531,
+          "total": 0.185474
+        },
+        "3m": {
+          "moradia": 1.088538,
+          "alimentacao": 0.817623,
+          "transporte": -0.447027,
+          "total": 1.459134
+        },
+        "6m": {
+          "moradia": 1.764613,
+          "alimentacao": 1.547665,
+          "transporte": 1.834248,
+          "total": 5.146526
+        },
+        "12m": {
+          "moradia": 2.676285,
+          "alimentacao": 1.588688,
+          "transporte": 1.42811,
+          "total": 5.693083
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": -0.04,
+        "moradia_aluguel": 1.55,
+        "alimentacao": -0.2,
+        "alimentacao_domicilio": -0.63,
+        "alimentacao_fora": 0.88,
+        "onibus_urbano": 0.0,
+        "gasolina": -1.99,
+        "etanol": -5.45
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2026-07",
+      "mes_label": "julho 2026",
+      "indice_geral": 114.235035,
+      "subindices": {
+        "moradia": 113.24391,
+        "alimentacao": 113.323213,
+        "transporte": 117.097388,
+        "ipca_geral": 112.521213,
+        "onibus_urbano": 108.438403,
+        "gasolina": 128.06104,
+        "etanol": 136.160338,
+        "alimentacao_domicilio": 111.751739,
+        "alimentacao_fora": 117.46273
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": -0.238249,
+          "moradia": 0.17,
+          "alimentacao": -0.49,
+          "transporte": -0.524598,
+          "ipca_geral": 0.09
+        },
+        "3m": {
+          "geral": 0.421506,
+          "moradia": 2.424521,
+          "alimentacao": 0.929749,
+          "transporte": -3.169226,
+          "ipca_geral": 1.000439
+        },
+        "6m": {
+          "geral": 3.797968,
+          "moradia": 3.029152,
+          "alimentacao": 3.914067,
+          "transporte": 4.8499,
+          "ipca_geral": 3.700283
+        },
+        "12m": {
+          "geral": 5.636887,
+          "moradia": 6.851144,
+          "alimentacao": 4.146823,
+          "transporte": 5.827443,
+          "ipca_geral": 4.97961
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.067135,
+          "alimentacao": -0.170562,
+          "transporte": -0.134823,
+          "total": -0.238249
+        },
+        "3m": {
+          "moradia": 0.942593,
+          "alimentacao": 0.321189,
+          "transporte": -0.842276,
+          "total": 0.421506
+        },
+        "6m": {
+          "moradia": 1.210111,
+          "alimentacao": 1.35747,
+          "transporte": 1.230386,
+          "total": 3.797968
+        },
+        "12m": {
+          "moradia": 2.685808,
+          "alimentacao": 1.460403,
+          "transporte": 1.490676,
+          "total": 5.636887
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.09,
+        "moradia_aluguel": 0.17,
+        "alimentacao": -0.49,
+        "alimentacao_domicilio": -0.58,
+        "alimentacao_fora": -0.26,
+        "onibus_urbano": 0.0,
+        "gasolina": -0.49,
+        "etanol": -3.05
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2026-08",
+      "mes_label": "agosto 2026",
+      "indice_geral": 113.763833,
+      "subindices": {
+        "moradia": 113.24391,
+        "alimentacao": 112.57528,
+        "transporte": 116.259685,
+        "ipca_geral": 111.92485,
+        "onibus_urbano": 108.438403,
+        "gasolina": 126.140124,
+        "etanol": 133.54606,
+        "alimentacao_domicilio": 110.678922,
+        "alimentacao_fora": 117.580193
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": -0.412485,
+          "moradia": 0.0,
+          "alimentacao": -0.66,
+          "transporte": -0.71539,
+          "ipca_geral": -0.53
+        },
+        "3m": {
+          "geral": -0.465483,
+          "moradia": 1.722635,
+          "alimentacao": -1.344472,
+          "transporte": -2.555278,
+          "ipca_geral": -0.480301
+        },
+        "6m": {
+          "geral": 2.313621,
+          "moradia": 3.029152,
+          "alimentacao": 2.643168,
+          "transporte": 0.784117,
+          "ipca_geral": 2.403129
+        },
+        "12m": {
+          "geral": 5.491085,
+          "moradia": 6.478469,
+          "alimentacao": 4.010711,
+          "transporte": 6.004414,
+          "ipca_geral": 4.674436
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.0,
+          "alimentacao": -0.229156,
+          "transporte": -0.183329,
+          "total": -0.412485
+        },
+        "3m": {
+          "moradia": 0.671151,
+          "alimentacao": -0.469798,
+          "transporte": -0.666835,
+          "total": -0.465483
+        },
+        "6m": {
+          "moradia": 1.197747,
+          "alimentacao": 0.912505,
+          "transporte": 0.20337,
+          "total": 2.313621
+        },
+        "12m": {
+          "moradia": 2.555624,
+          "alimentacao": 1.408854,
+          "transporte": 1.526607,
+          "total": 5.491085
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": -0.53,
+        "moradia_aluguel": 0.0,
+        "alimentacao": -0.66,
+        "alimentacao_domicilio": -0.96,
+        "alimentacao_fora": 0.1,
+        "onibus_urbano": 0.0,
+        "gasolina": -1.5,
+        "etanol": -1.92
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2026-09",
+      "mes_label": "setembro 2026",
+      "indice_geral": 114.275505,
+      "subindices": {
+        "moradia": 114.127212,
+        "alimentacao": 113.295761,
+        "transporte": 115.884413,
+        "ipca_geral": 112.652362,
+        "onibus_urbano": 108.438403,
+        "gasolina": 125.913072,
+        "etanol": 130.474501,
+        "alimentacao_domicilio": 111.520082,
+        "alimentacao_fora": 117.956449
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.449767,
+          "moradia": 0.78,
+          "alimentacao": 0.64,
+          "transporte": -0.322787,
+          "ipca_geral": 0.65
+        },
+        "3m": {
+          "geral": -0.202907,
+          "moradia": 0.951326,
+          "alimentacao": -0.514105,
+          "transporte": -1.555032,
+          "ipca_geral": 0.20666
+        },
+        "6m": {
+          "geral": 1.253266,
+          "moradia": 3.770517,
+          "alimentacao": 1.843719,
+          "transporte": -3.214305,
+          "ipca_geral": 1.947329
+        },
+        "12m": {
+          "geral": 5.523365,
+          "moradia": 6.446782,
+          "alimentacao": 5.054576,
+          "transporte": 4.73142,
+          "ipca_geral": 4.768119
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.310574,
+          "alimentacao": 0.22166,
+          "transporte": -0.082467,
+          "total": 0.449767
+        },
+        "3m": {
+          "moradia": 0.375691,
+          "alimentacao": -0.178952,
+          "transporte": -0.399646,
+          "total": -0.202907
+        },
+        "6m": {
+          "moradia": 1.469711,
+          "alimentacao": 0.63606,
+          "transporte": -0.852505,
+          "total": 1.253266
+        },
+        "12m": {
+          "moradia": 2.553025,
+          "alimentacao": 1.761761,
+          "transporte": 1.208579,
+          "total": 5.523365
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.65,
+        "moradia_aluguel": 0.78,
+        "alimentacao": 0.64,
+        "alimentacao_domicilio": 0.76,
+        "alimentacao_fora": 0.32,
+        "onibus_urbano": 0.0,
+        "gasolina": -0.18,
+        "etanol": -2.3
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2026-10",
+      "mes_label": "outubro 2026",
+      "indice_geral": 115.408331,
+      "subindices": {
+        "moradia": 115.702168,
+        "alimentacao": 114.304094,
+        "transporte": 116.484125,
+        "ipca_geral": 113.069176,
+        "onibus_urbano": 108.438403,
+        "gasolina": 127.877316,
+        "etanol": 130.57888,
+        "alimentacao_domicilio": 112.713347,
+        "alimentacao_fora": 118.463662
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.991312,
+          "moradia": 1.38,
+          "alimentacao": 0.89,
+          "transporte": 0.517508,
+          "ipca_geral": 0.37
+        },
+        "3m": {
+          "geral": 1.027089,
+          "moradia": 2.170764,
+          "alimentacao": 0.86556,
+          "transporte": -0.52372,
+          "ipca_geral": 0.486986
+        },
+        "6m": {
+          "geral": 1.452925,
+          "moradia": 4.647916,
+          "alimentacao": 1.803357,
+          "transporte": -3.676348,
+          "ipca_geral": 1.492297
+        },
+        "12m": {
+          "geral": 6.300386,
+          "moradia": 7.34681,
+          "alimentacao": 5.978964,
+          "transporte": 5.10995,
+          "ipca_geral": 4.977299
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.551284,
+          "alimentacao": 0.308829,
+          "transporte": 0.131199,
+          "total": 0.991312
+        },
+        "3m": {
+          "moradia": 0.860772,
+          "alimentacao": 0.300528,
+          "transporte": -0.134211,
+          "total": 1.027089
+        },
+        "6m": {
+          "moradia": 1.806993,
+          "alimentacao": 0.622984,
+          "transporte": -0.977052,
+          "total": 1.452925
+        },
+        "12m": {
+          "moradia": 2.917486,
+          "alimentacao": 2.078901,
+          "transporte": 1.303999,
+          "total": 6.300386
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.37,
+        "moradia_aluguel": 1.38,
+        "alimentacao": 0.89,
+        "alimentacao_domicilio": 1.07,
+        "alimentacao_fora": 0.43,
+        "onibus_urbano": 0.0,
+        "gasolina": 1.56,
+        "etanol": 0.08
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    },
+    {
+      "mes_referencia": "2026-11",
+      "mes_label": "novembro 2026",
+      "indice_geral": 115.657618,
+      "subindices": {
+        "moradia": 116.083985,
+        "alimentacao": 115.5843,
+        "transporte": 115.078078,
+        "ipca_geral": 113.09179,
+        "onibus_urbano": 108.438403,
+        "gasolina": 125.153529,
+        "etanol": 124.689773,
+        "alimentacao_domicilio": 113.930651,
+        "alimentacao_fora": 119.897072
+      },
+      "variacoes_pct": {
+        "1m": {
+          "geral": 0.216005,
+          "moradia": 0.33,
+          "alimentacao": 1.12,
+          "transporte": -1.207072,
+          "ipca_geral": 0.02
+        },
+        "3m": {
+          "geral": 1.664664,
+          "moradia": 2.507928,
+          "alimentacao": 2.672896,
+          "transporte": -1.016352,
+          "ipca_geral": 1.042609
+        },
+        "6m": {
+          "geral": 1.191432,
+          "moradia": 4.273765,
+          "alimentacao": 1.292487,
+          "transporte": -3.54566,
+          "ipca_geral": 0.557301
+        },
+        "12m": {
+          "geral": 6.805097,
+          "moradia": 7.389624,
+          "alimentacao": 6.920012,
+          "transporte": 5.716607,
+          "ipca_geral": 5.082361
+        }
+      },
+      "contribuicoes_pp": {
+        "1m": {
+          "moradia": 0.132336,
+          "alimentacao": 0.388249,
+          "transporte": -0.304581,
+          "total": 0.216005
+        },
+        "3m": {
+          "moradia": 0.998586,
+          "alimentacao": 0.92574,
+          "transporte": -0.259662,
+          "total": 1.664664
+        },
+        "6m": {
+          "moradia": 1.665089,
+          "alimentacao": 0.451633,
+          "transporte": -0.925289,
+          "total": 1.191432
+        },
+        "12m": {
+          "moradia": 2.950598,
+          "alimentacao": 2.417867,
+          "transporte": 1.436632,
+          "total": 6.805097
+        }
+      },
+      "raw_monthly_pct": {
+        "ipca_geral": 0.02,
+        "moradia_aluguel": 0.33,
+        "alimentacao": 1.12,
+        "alimentacao_domicilio": 1.08,
+        "alimentacao_fora": 1.21,
+        "onibus_urbano": 0.0,
+        "gasolina": -2.13,
+        "etanol": -4.51
+      },
+      "proveniencia": {
+        "fonte": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+        "url_fonte": "https://sidra.ibge.gov.br/tabela/7060",
+        "data_coleta": "2026-12-27"
+      }
+    }
+  ]
+}
