@@ -1,0 +1,50 @@
+{
+  "project": "Quanto Custa Estudar? — Observatório do Custo de Vida do Estudante no Recife",
+  "region": {
+    "name": "Região Metropolitana do Recife (PE)",
+    "ibge_code": "2601",
+    "level": "n7"
+  },
+  "base_month": "2024-01",
+  "series_months": 36,
+  "weights": {
+    "moradia": 0.40,
+    "alimentacao": 0.35,
+    "transporte": 0.25
+  },
+  "transport_subweights": {
+    "onibus_urbano": 0.60,
+    "gasolina": 0.30,
+    "etanol": 0.10
+  },
+  "simulator_defaults": {
+    "moradia_brl": 950.0,
+    "alimentacao_brl": 700.0,
+    "transporte_modo": "onibus",
+    "passagens_por_semana": 10,
+    "tarifa_onibus_brl": 4.50,
+    "meia_estudante": true,
+    "km_por_semana": 80,
+    "consumo_km_por_litro": 12.0,
+    "preco_gasolina_brl": 6.29
+  },
+  "sources": {
+    "ibge_sidra_7060": {
+      "name": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
+      "url": "https://sidra.ibge.gov.br/tabela/7060",
+      "api_url": "https://apisidra.ibge.gov.br/values/t/7060/n7/2601/v/63/p/last%2036/c315/7169,7170,7171,7432,7448,7628,7657,7658",
+      "license": "Dados Públicos Oficiais — IBGE",
+      "frequency": "Mensal"
+    },
+    "grande_recife_tarifa": {
+      "name": "Grande Recife Consórcio de Transporte — Tarifa Bilhete Único (Anel A)",
+      "url": "https://www.granderecife.pe.gov.br/",
+      "note": "Referência nominal para o simulador (R$ 4,10 em 2024–jan/2026; R$ 4,50 a partir de fev/2026; meia-passagem VEM Estudante 50%). Na série do índice, capturada via subitem 5101001 (Ônibus urbano) do IPCA/IBGE RM Recife."
+    },
+    "anp_combustiveis": {
+      "name": "ANP — Série Histórica de Preços de Combustíveis (Recife)",
+      "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis",
+      "note": "Referência cruzada para preço médio da gasolina no simulador e conferência de tendência de combustíveis."
+    }
+  }
+}
