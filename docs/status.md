@@ -7,7 +7,7 @@
 - [x] **1. Repositório GitHub & CI** (`main`, GitHub repo `quanto-custa-estudar`, workflow CI)
 - [x] **2. Dados e Fontes (`feat/dados-fontes`)** — coleta determinística de fontes públicas (IBGE SIDRA RM Recife, 36 meses: 2023-12 a 2026-11), base versionada com fonte, link, data de referência e data de coleta
 - [x] **3. Economia e Metodologia (`feat/indice`)** — cálculo do índice Laspeyres base 100 (`2024-01`), pesos configuráveis em `data/config.json`, variações 1/3/6/12m e YoY, contribuições em p.p. fechando a soma, testes automatizados passando
-- [ ] **4. Frontend — Painel (`feat/painel`)** — Início, Painel com filtros temporais, gráfico com camadas toggleáveis, gráfico de contribuições e tabela mensal
+- [x] **4. Frontend — Painel (`feat/painel`)** — Início, Painel com filtros temporais (1/3/6/12m, YoY, série completa), gráfico com camadas toggleáveis, gráfico de contribuições e tabela mensal auditável
 - [ ] **5. Frontend — Simulador e Excel (`feat/simulador-excel`)** — Simulador de orçamento com choques (+5%/+10%), exportação `.xlsx` do recorte e da base completa (3 abas: Dados, Dicionário, Metodologia)
 - [ ] **6. Frontend — Briefing, Aprenda e Metodologia (`feat/briefing`)** — Briefing mensal (tela + PDF 1 página), Flashcards & Quiz, página de Metodologia auditável
 - [ ] **7. QA e Credibilidade** — auditoria de somas, premissas, links, dados reais, responsividade mobile/desktop
