@@ -13,8 +13,8 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Download, Layers, Table as TableIcon } from 'lucide-react';
-import type { HorizonKey, IndexDataset, SeriesPoint } from '../types';
+import { Download, Layers, Table as TableIcon, Users } from 'lucide-react';
+import type { HorizonKey, IndexDataset, ProfileId, SeriesPoint, StudentProfile } from '../types';
 import {
   COMPONENT_COLORS,
   COMPONENT_SHORT_LABELS,
@@ -28,6 +28,8 @@ type WindowFilter = '1m' | '3m' | '6m' | '12m' | 'all' | 'yoy';
 
 interface DashboardViewProps {
   data: IndexDataset;
+  profile: StudentProfile;
+  onSelectProfile: (pid: ProfileId) => void;
   onExportSlice?: (slice: SeriesPoint[], label: string) => void;
   onExportFull?: () => void;
 }
@@ -41,9 +43,16 @@ const FILTER_OPTIONS: Array<{ id: WindowFilter; label: string }> = [
   { id: 'all', label: 'Série completa' },
 ];
 
-export function DashboardView({ data, onExportSlice, onExportFull }: DashboardViewProps) {
+const PROFILE_ORDER: ProfileId[] = ['republica', 'familia', 'ibge_recife'];
+
+export function DashboardView({
+  data,
+  profile,
+  onSelectProfile,
+  onExportSlice,
+  onExportFull,
+}: DashboardViewProps) {
   const [windowFilter, setWindowFilter] = useState<WindowFilter>('12m');
-  // Few layers active by default (Torre lesson: avoid clutter)
   const [layers, setLayers] = useState({
     geral: true,
     moradia: false,
@@ -53,15 +62,14 @@ export function DashboardView({ data, onExportSlice, onExportFull }: DashboardVi
   });
 
   const filteredSeries = useMemo(() => {
-    const all = data.series;
+    const all = profile.series;
     if (windowFilter === 'all') return all;
     if (windowFilter === '1m') return all.slice(-2);
     if (windowFilter === '3m') return all.slice(-4);
     if (windowFilter === '6m') return all.slice(-7);
     if (windowFilter === '12m') return all.slice(-13);
-    // YoY: last 24 months with 12m YoY rate available
     return all.filter((p) => p.variacoes_pct['12m'].geral !== null);
-  }, [data.series, windowFilter]);
+  }, [profile.series, windowFilter]);
 
   const activeHorizon: HorizonKey =
     windowFilter === '1m'
@@ -72,7 +80,7 @@ export function DashboardView({ data, onExportSlice, onExportFull }: DashboardVi
           ? '6m'
           : '12m';
 
-  const latestPoint = data.series[data.series.length - 1];
+  const latestPoint = profile.series[profile.series.length - 1];
   const latestContribs = latestPoint.contribuicoes_pp[activeHorizon];
   const latestVar = latestPoint.variacoes_pct[activeHorizon].geral;
 
@@ -130,8 +138,8 @@ export function DashboardView({ data, onExportSlice, onExportFull }: DashboardVi
               Painel da Série Histórica — Recife
             </h1>
             <p className="text-sm text-slate-600">
-              Filtre o horizonte temporal sem diluir a mudança recente e ligue apenas os
-              componentes que deseja comparar.
+              Alterne entre os 3 perfis públicos, filtre o horizonte temporal e exporte a base
+              auditável em Excel.
             </p>
           </div>
 
@@ -159,8 +167,35 @@ export function DashboardView({ data, onExportSlice, onExportFull }: DashboardVi
           </div>
         </div>
 
-        {/* Temporal Filters */}
+        {/* Profile Selector */}
         <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <Users className="h-3.5 w-3.5" /> Perfil:
+          </span>
+          {PROFILE_ORDER.map((pid) => {
+            const p = data.profiles[pid];
+            if (!p) return null;
+            return (
+              <button
+                key={pid}
+                type="button"
+                onClick={() => onSelectProfile(pid)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  profile.id === pid
+                    ? 'bg-teal-700 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                {p.short_label} ({(p.weights.moradia * 100).toFixed(0)}/
+                {(p.weights.alimentacao * 100).toFixed(0)}/
+                {(p.weights.transporte * 100).toFixed(0)}%)
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Temporal Filters */}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             Período:
           </span>
@@ -187,10 +222,19 @@ export function DashboardView({ data, onExportSlice, onExportFull }: DashboardVi
           </span>
           {(
             [
-              { key: 'geral', label: 'Índice Geral' },
-              { key: 'moradia', label: 'Moradia (40%)' },
-              { key: 'alimentacao', label: 'Alimentação (35%)' },
-              { key: 'transporte', label: 'Transporte (25%)' },
+              { key: 'geral', label: `Índice Geral (${profile.short_label})` },
+              {
+                key: 'moradia',
+                label: `Moradia (${(profile.weights.moradia * 100).toFixed(0)}%)`,
+              },
+              {
+                key: 'alimentacao',
+                label: `Alimentação (${(profile.weights.alimentacao * 100).toFixed(0)}%)`,
+              },
+              {
+                key: 'transporte',
+                label: `Transporte (${(profile.weights.transporte * 100).toFixed(0)}%)`,
+              },
               { key: 'ipca_geral', label: 'IPCA RM Recife (benchmark)' },
             ] as const
           ).map(({ key, label }) => (
@@ -218,21 +262,18 @@ export function DashboardView({ data, onExportSlice, onExportFull }: DashboardVi
 
       {/* Main Charts Grid */}
       <div className="grid gap-6 lg:grid-cols-3">
-        {/* Line Chart */}
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs lg:col-span-2">
-          <div className="mb-4 flex items-center justify-between">
-            <div>
-              <h2 className="text-base font-bold text-slate-900">
-                {windowFilter === 'yoy'
-                  ? 'Variação Acumulada em 12 Meses — YoY (%)'
-                  : `Evolução do Índice (Base ${data.metadata.base_month} = 100)`}
-              </h2>
-              <p className="text-xs text-slate-500">
-                Recorte: {filteredSeries[0]?.mes_referencia} a{' '}
-                {filteredSeries[filteredSeries.length - 1]?.mes_referencia} ({filteredSeries.length}{' '}
-                meses)
-              </p>
-            </div>
+          <div className="mb-4">
+            <h2 className="text-base font-bold text-slate-900">
+              {windowFilter === 'yoy'
+                ? `Variação em 12 Meses — YoY (%) · ${profile.short_label}`
+                : `Evolução do Índice (Base ${data.metadata.base_month} = 100) · ${profile.short_label}`}
+            </h2>
+            <p className="text-xs text-slate-500">
+              Recorte: {filteredSeries[0]?.mes_referencia} a{' '}
+              {filteredSeries[filteredSeries.length - 1]?.mes_referencia} ({filteredSeries.length}{' '}
+              meses)
+            </p>
           </div>
 
           <div className="h-80 w-full">
@@ -322,7 +363,7 @@ export function DashboardView({ data, onExportSlice, onExportFull }: DashboardVi
         {/* Contribution Chart */}
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
           <h2 className="text-base font-bold text-slate-900">
-            Contribuição por Componente ({activeHorizon})
+            Contribuição ({activeHorizon}) · {profile.short_label}
           </h2>
           <p className="text-xs text-slate-500">
             Referência: {latestPoint.mes_label}. Soma ={' '}
@@ -385,10 +426,10 @@ export function DashboardView({ data, onExportSlice, onExportFull }: DashboardVi
           <div className="flex items-center gap-2">
             <TableIcon className="h-4 w-4 text-slate-600" />
             <h2 className="text-base font-bold text-slate-900">
-              Tabela Mensal Auditável ({filteredSeries.length} meses)
+              Tabela Mensal Auditável — {profile.short_label} ({filteredSeries.length} meses)
             </h2>
           </div>
-          <span className="text-xs text-slate-500">Ordem decrescente (mais recente primeiro)</span>
+          <span className="text-xs text-slate-500">Ordem decrescente</span>
         </div>
 
         <div className="overflow-x-auto">

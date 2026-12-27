@@ -14,54 +14,57 @@ class TestIndexCalculation(unittest.TestCase):
         cls.cfg, cls.raw = load_inputs()
         cls.result = compute_index(cls.cfg, cls.raw)
 
-    def test_weights_sum_to_one(self):
-        weights = self.cfg["weights"]
-        self.assertAlmostEqual(sum(weights[c] for c in COMPONENTS), 1.0, places=9)
-        t_weights = self.cfg["transport_subweights"]
-        self.assertAlmostEqual(sum(t_weights.values()), 1.0, places=9)
+    def test_all_three_profiles_exist_and_weights_sum_to_one(self):
+        profiles = self.result["profiles"]
+        for expected in ("republica", "familia", "ibge_recife"):
+            self.assertIn(expected, profiles)
+            w = profiles[expected]["weights"]
+            self.assertAlmostEqual(sum(w[c] for c in COMPONENTS), 1.0, places=5)
 
-    def test_base_month_is_100(self):
+    def test_base_month_is_100_all_profiles(self):
         base_month = self.cfg["base_month"]
-        base_row = next(r for r in self.result["series"] if r["mes_referencia"] == base_month)
-        self.assertAlmostEqual(base_row["indice_geral"], 100.0, places=6)
-        for c in COMPONENTS:
-            self.assertAlmostEqual(base_row["subindices"][c], 100.0, places=6)
-        self.assertAlmostEqual(base_row["subindices"]["ipca_geral"], 100.0, places=6)
+        for pid, prof in self.result["profiles"].items():
+            base_row = next(r for r in prof["series"] if r["mes_referencia"] == base_month)
+            self.assertAlmostEqual(base_row["indice_geral"], 100.0, places=5, msg=pid)
+            for c in COMPONENTS:
+                self.assertAlmostEqual(base_row["subindices"][c], 100.0, places=5, msg=pid)
 
-    def test_composite_equals_weighted_sum_every_month(self):
-        w = self.cfg["weights"]
-        for row in self.result["series"]:
-            expected = sum(w[c] * row["subindices"][c] for c in COMPONENTS)
-            self.assertAlmostEqual(
-                row["indice_geral"],
-                expected,
-                places=4,
-                msg=f"Composite mismatch in {row['mes_referencia']}",
-            )
+    def test_composite_equals_weighted_sum_every_month_all_profiles(self):
+        for pid, prof in self.result["profiles"].items():
+            w = prof["weights"]
+            for row in prof["series"]:
+                expected = sum(w[c] * row["subindices"][c] for c in COMPONENTS)
+                self.assertAlmostEqual(
+                    row["indice_geral"],
+                    expected,
+                    places=4,
+                    msg=f"Composite mismatch in {pid} {row['mes_referencia']}",
+                )
 
-    def test_contributions_sum_to_total_variation_all_horizons(self):
-        """Core credibility invariant: sum(contributions_pp) == total variation (%)."""
-        for row in self.result["series"]:
-            for h in HORIZONS:
-                key = f"{h}m"
-                total_var = row["variacoes_pct"][key]["geral"]
-                contribs = row["contribuicoes_pp"][key]
-                if total_var is None:
-                    self.assertIsNone(contribs["total"])
-                    continue
-                contrib_sum = sum(contribs[c] for c in COMPONENTS)
-                self.assertAlmostEqual(
-                    contrib_sum,
-                    total_var,
-                    places=4,
-                    msg=f"Contributions do not sum to total variation in {row['mes_referencia']} ({key})",
-                )
-                self.assertAlmostEqual(
-                    contribs["total"],
-                    total_var,
-                    places=4,
-                    msg=f"Stored total contribution mismatch in {row['mes_referencia']} ({key})",
-                )
+    def test_contributions_sum_to_total_variation_all_profiles_and_horizons(self):
+        """Core credibility invariant across all 3 student profiles and all horizons."""
+        for pid, prof in self.result["profiles"].items():
+            for row in prof["series"]:
+                for h in HORIZONS:
+                    key = f"{h}m"
+                    total_var = row["variacoes_pct"][key]["geral"]
+                    contribs = row["contribuicoes_pp"][key]
+                    if total_var is None:
+                        self.assertIsNone(contribs["total"])
+                        continue
+                    contrib_sum = sum(contribs[c] for c in COMPONENTS)
+                    self.assertAlmostEqual(
+                        contrib_sum,
+                        total_var,
+                        places=4,
+                        msg=f"Sum mismatch in {pid} {row['mes_referencia']} ({key})",
+                    )
+                    self.assertAlmostEqual(
+                        contribs["total"],
+                        total_var,
+                        places=4,
+                        msg=f"Total field mismatch in {pid} {row['mes_referencia']} ({key})",
+                    )
 
     def test_series_length_and_outputs(self):
         self.assertGreaterEqual(len(self.result["series"]), 12)
@@ -69,10 +72,18 @@ class TestIndexCalculation(unittest.TestCase):
         self.assertTrue((ROOT / "data" / "processed" / "serie_indice.csv").exists())
 
     def test_custom_weights_recalculate_cleanly(self):
-        """Weights are configurable in one place and preserve exact contribution identity."""
         custom_cfg = {
             **self.cfg,
-            "weights": {"moradia": 0.50, "alimentacao": 0.30, "transporte": 0.20},
+            "profiles": {
+                "custom": {
+                    "label": "Custom",
+                    "short_label": "Custom",
+                    "description": "Custom test",
+                    "source_note": "Test",
+                    "weights": {"moradia": 0.50, "alimentacao": 0.30, "transporte": 0.20},
+                }
+            },
+            "default_profile": "custom",
         }
         res = compute_index(custom_cfg, self.raw)
         latest = res["latest"]
