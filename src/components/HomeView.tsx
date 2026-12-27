@@ -6,8 +6,9 @@ import {
   FileText,
   TrendingDown,
   TrendingUp,
+  Users,
 } from 'lucide-react';
-import type { ComponentKey, IndexDataset, TabId } from '../types';
+import type { ComponentKey, IndexDataset, ProfileId, StudentProfile, TabId } from '../types';
 import {
   COMPONENT_COLORS,
   COMPONENT_LABELS,
@@ -19,11 +20,16 @@ import {
 
 interface HomeViewProps {
   data: IndexDataset;
+  profile: StudentProfile;
+  onSelectProfile: (pid: ProfileId) => void;
   onNavigate: (tab: TabId) => void;
 }
 
-export function HomeView({ data, onNavigate }: HomeViewProps) {
-  const { latest, metadata, config } = data;
+const PROFILE_ORDER: ProfileId[] = ['republica', 'familia', 'ibge_recife'];
+
+export function HomeView({ data, profile, onSelectProfile, onNavigate }: HomeViewProps) {
+  const { metadata } = data;
+  const { latest, weights } = profile;
   const v1m = latest.variacoes_pct['1m'];
   const v3m = latest.variacoes_pct['3m'];
   const v6m = latest.variacoes_pct['6m'];
@@ -49,10 +55,9 @@ export function HomeView({ data, onNavigate }: HomeViewProps) {
               Observatório do Custo de Vida do Estudante no Recife
             </h1>
             <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-              Um índice mensal, aberto e auditável que reúne <strong>moradia</strong>,{' '}
-              <strong>alimentação</strong> e <strong>transporte/combustíveis</strong> no recorte de
-              quem estuda — para planejar o orçamento e entender o que está encarecendo a vida no
-              campus.
+              Um índice mensal, aberto e auditável com <strong>3 perfis públicos calibrados</strong>{' '}
+              (República, Família e Referência Oficial IBGE RM Recife) — sem depender de pesquisa
+              manual de campo.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <button
@@ -85,7 +90,7 @@ export function HomeView({ data, onNavigate }: HomeViewProps) {
           {/* Highlight Card */}
           <div className="w-full shrink-0 rounded-xl border border-slate-700 bg-slate-800/80 p-5 lg:w-80">
             <div className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-slate-400">
-              <span>Índice do Mês</span>
+              <span>{profile.short_label}</span>
               <span className="capitalize text-teal-300">{latest.mes_label}</span>
             </div>
             <div className="mt-2 flex items-baseline gap-3">
@@ -118,11 +123,57 @@ export function HomeView({ data, onNavigate }: HomeViewProps) {
         </div>
       </section>
 
+      {/* Profile Selector */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+            <Users className="h-4 w-4 text-teal-700" />
+            Escolha o Perfil de Cesta (Calibração 100% Pública)
+          </div>
+          <span className="text-xs text-slate-500">{profile.source_note}</span>
+        </div>
+        <div className="mt-3 grid gap-3 md:grid-cols-3">
+          {PROFILE_ORDER.map((pid) => {
+            const p = data.profiles[pid];
+            if (!p) return null;
+            const active = p.id === profile.id;
+            return (
+              <button
+                key={pid}
+                type="button"
+                onClick={() => onSelectProfile(pid)}
+                className={`rounded-xl border p-4 text-left transition ${
+                  active
+                    ? 'border-teal-600 bg-teal-50/70 ring-1 ring-teal-600'
+                    : 'border-slate-200 bg-slate-50/50 hover:border-slate-300'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-bold text-slate-900">{p.short_label}</span>
+                  <span className="tabular-nums text-xs font-bold text-teal-800">
+                    {fmtNumber(p.latest.indice_geral)} pts
+                  </span>
+                </div>
+                <div className="mt-1 text-[11px] text-slate-600">
+                  M {(p.weights.moradia * 100).toFixed(0)}% · A{' '}
+                  {(p.weights.alimentacao * 100).toFixed(0)}% · T{' '}
+                  {(p.weights.transporte * 100).toFixed(0)}%
+                </div>
+                <div className="mt-2 flex gap-3 text-[11px] text-slate-500 tabular-nums">
+                  <span>1m: {fmtPct(p.latest.variacoes_pct['1m'].geral)}</span>
+                  <span>12m: {fmtPct(p.latest.variacoes_pct['12m'].geral)}</span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       {/* 1/3/6/12m KPI Strip */}
       <section aria-label="Variações por horizonte temporal">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
-            Recorte Temporal Honesto — Variações Acumuladas
+            Recorte Temporal Honesto — {profile.label}
           </h2>
           <span className="text-xs text-slate-500">
             Coleta: {fmtDateBR(metadata.collected_date)}
@@ -163,7 +214,7 @@ export function HomeView({ data, onNavigate }: HomeViewProps) {
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-lg font-bold text-slate-900">
-              O que puxou o custo em {latest.mes_label}?
+              O que puxou o custo em {latest.mes_label}? ({profile.short_label})
             </h2>
             <p className="text-sm text-slate-600">
               Contribuição de cada componente em pontos percentuais (p.p.) — a soma fecha exatamente
@@ -185,7 +236,7 @@ export function HomeView({ data, onNavigate }: HomeViewProps) {
             const var1m = v1m[comp];
             const var12m = v12m[comp];
             const contrib = c1m[comp] ?? 0;
-            const weightPct = Math.round(config.weights[comp] * 100);
+            const weightPct = (weights[comp] * 100).toFixed(1).replace('.0', '');
             return (
               <div
                 key={comp}

@@ -1,5 +1,5 @@
 import * as XLSX from 'xlsx';
-import type { IndexDataset, SeriesPoint } from '../types';
+import type { IndexDataset, SeriesPoint, StudentProfile } from '../types';
 
 function buildDataRows(points: SeriesPoint[]) {
   return points.map((p) => ({
@@ -27,11 +27,14 @@ function buildDataRows(points: SeriesPoint[]) {
   }));
 }
 
-function buildDictionaryRows() {
+function buildDictionaryRows(profile: StudentProfile) {
+  const wm = (profile.weights.moradia * 100).toFixed(2);
+  const wa = (profile.weights.alimentacao * 100).toFixed(2);
+  const wt = (profile.weights.transporte * 100).toFixed(2);
   return [
     { coluna: 'mes_referencia', tipo: 'Texto (YYYY-MM)', unidade: 'Mês', descricao: 'Mês de referência oficial do IBGE/IPCA RM Recife' },
     { coluna: 'mes_label', tipo: 'Texto', unidade: 'Mês', descricao: 'Rótulo legível do mês de referência' },
-    { coluna: 'indice_geral', tipo: 'Número', unidade: 'Pontos (base=100)', descricao: 'Índice Laspeyres ponderado: 0.40*Moradia + 0.35*Alimentação + 0.25*Transporte' },
+    { coluna: 'indice_geral', tipo: 'Número', unidade: 'Pontos (base=100)', descricao: `Índice Laspeyres (${profile.label}): ${wm}% Moradia + ${wa}% Alimentação + ${wt}% Transporte` },
     { coluna: 'sub_moradia', tipo: 'Número', unidade: 'Pontos (base=100)', descricao: 'Subíndice de Moradia encadeado do subitem Aluguel residencial (IPCA RM Recife)' },
     { coluna: 'sub_alimentacao', tipo: 'Número', unidade: 'Pontos (base=100)', descricao: 'Subíndice de Alimentação encadeado do grupo Alimentação e bebidas (IPCA RM Recife)' },
     { coluna: 'sub_transporte', tipo: 'Número', unidade: 'Pontos (base=100)', descricao: 'Subíndice composto de Transporte: 60% Ônibus urbano + 30% Gasolina + 10% Etanol' },
@@ -48,18 +51,25 @@ function buildDictionaryRows() {
   ];
 }
 
-function buildMethodologyRows(dataset: IndexDataset, sliceLabel: string, rowCount: number) {
+function buildMethodologyRows(
+  dataset: IndexDataset,
+  profile: StudentProfile,
+  sliceLabel: string,
+  rowCount: number
+) {
   const { metadata, config, sources } = dataset;
   return [
     { campo: 'Projeto', valor: metadata.project },
+    { campo: 'Perfil Selecionado', valor: `${profile.label} (${profile.id})` },
+    { campo: 'Origem dos Pesos do Perfil', valor: profile.source_note },
     { campo: 'Recorte exportado', valor: `${sliceLabel} (${rowCount} meses)` },
     { campo: 'Região', valor: metadata.region },
     { campo: 'Mês-base (= 100)', valor: metadata.base_month },
     { campo: 'Período total da base', valor: `${metadata.first_month} a ${metadata.last_month} (${metadata.months_count} meses)` },
     { campo: 'Data da coleta', valor: metadata.collected_date },
-    { campo: 'Peso — Moradia', valor: `${(config.weights.moradia * 100).toFixed(0)}%` },
-    { campo: 'Peso — Alimentação', valor: `${(config.weights.alimentacao * 100).toFixed(0)}%` },
-    { campo: 'Peso — Transporte/Combustíveis', valor: `${(config.weights.transporte * 100).toFixed(0)}%` },
+    { campo: 'Peso — Moradia', valor: `${(profile.weights.moradia * 100).toFixed(2)}%` },
+    { campo: 'Peso — Alimentação', valor: `${(profile.weights.alimentacao * 100).toFixed(2)}%` },
+    { campo: 'Peso — Transporte/Combustíveis', valor: `${(profile.weights.transporte * 100).toFixed(2)}%` },
     {
       campo: 'Subpesos de Transporte',
       valor: `Ônibus urbano ${(config.transport_subweights.onibus_urbano * 100).toFixed(0)}% | Gasolina ${(
@@ -69,18 +79,15 @@ function buildMethodologyRows(dataset: IndexDataset, sliceLabel: string, rowCoun
     { campo: 'Fórmula do Índice Geral', valor: 'I_t = w_moradia*S_moradia,t + w_alimentacao*S_alimentacao,t + w_transporte*S_transporte,t' },
     { campo: 'Fórmula de Contribuição (p.p.)', valor: 'Contrib_i(t0->t1) = w_i * (S_i,t1 - S_i,t0) / I_t0 * 100; soma(Contrib_i) == Variacao_Total(%)' },
     { campo: 'Fonte Principal', valor: `${sources.ibge_sidra_7060.name} — ${sources.ibge_sidra_7060.url}` },
+    { campo: 'Referência Perfil Estudantil', valor: `${sources.andifes_fonaprace.name} — ${sources.andifes_fonaprace.url}` },
     { campo: 'Referência Tarifa RMR', valor: `${sources.grande_recife_tarifa.name} — ${sources.grande_recife_tarifa.url}` },
     { campo: 'Referência Combustíveis ANP', valor: `${sources.anp_combustiveis.name} — ${sources.anp_combustiveis.url}` },
-    {
-      campo: 'Limitações Declaradas',
-      valor:
-        'O subíndice de Moradia utiliza o subitem Aluguel Residencial do IPCA RM Recife (proxy pública reproduzível, não específica de repúblicas/kitnets universitárias). Os pesos são iniciais e auditáveis em data/config.json.',
-    },
   ];
 }
 
 export function exportIndexWorkbook(
   dataset: IndexDataset,
+  profile: StudentProfile,
   points: SeriesPoint[],
   sliceLabel: string,
   filename: string
@@ -88,9 +95,9 @@ export function exportIndexWorkbook(
   const wb = XLSX.utils.book_new();
 
   const wsData = XLSX.utils.json_to_sheet(buildDataRows(points));
-  const wsDict = XLSX.utils.json_to_sheet(buildDictionaryRows());
+  const wsDict = XLSX.utils.json_to_sheet(buildDictionaryRows(profile));
   const wsMeta = XLSX.utils.json_to_sheet(
-    buildMethodologyRows(dataset, sliceLabel, points.length)
+    buildMethodologyRows(dataset, profile, sliceLabel, points.length)
   );
 
   XLSX.utils.book_append_sheet(wb, wsData, 'Dados');

@@ -1,8 +1,11 @@
 """Deterministic collector for public Recife cost-of-living series (IBGE SIDRA API).
 
-Fetches official monthly IPCA variation (%) for Região Metropolitana do Recife
-(Tabela 7060, Nível Territorial 7, Código 2601) and stores versioned raw JSON
-and clean CSV files with source, URL, reference date, and collection date.
+Fetches:
+1. Official monthly IPCA variation (%) for Região Metropolitana do Recife
+   (Tabela 7060, Nível Territorial 7, Código 2601, Variável 63).
+2. Official IPCA monthly weights (%) for RM Recife (Variável 66) for
+   Habitação (7445), Alimentação e bebidas (7170), and Transportes (7626)
+   to calibrate the official IBGE reference profile without field surveys.
 
 Usage:
     python scripts/collect_data.py
@@ -32,6 +35,12 @@ ITEMS = {
     "7658": "etanol",
 }
 
+WEIGHT_ITEMS = {
+    "7445": "moradia",
+    "7170": "alimentacao",
+    "7626": "transporte",
+}
+
 
 def load_config() -> dict:
     with CONFIG_PATH.open("r", encoding="utf-8") as f:
@@ -41,7 +50,7 @@ def load_config() -> dict:
 def fetch_sidra(api_url: str) -> list[dict]:
     req = urllib.request.Request(
         api_url,
-        headers={"User-Agent": "QuantoCustaEstudar-Recife/1.0 (dados-publicos)"},
+        headers={"User-Agent": "QuantoCustaEstudar-Recife/1.1 (dados-publicos)"},
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
         if resp.status != 200:
@@ -49,7 +58,7 @@ def fetch_sidra(api_url: str) -> list[dict]:
         payload = json.loads(resp.read().decode("utf-8"))
     if not isinstance(payload, list) or len(payload) < 2:
         raise RuntimeError("Unexpected SIDRA payload format")
-    return payload[1:]  # skip header row
+    return payload[1:]
 
 
 def format_month(yyyymm: str) -> str:
@@ -62,15 +71,50 @@ def parse_value(raw: str) -> float | None:
     return float(raw)
 
 
+def fetch_official_weights(weights_api_url: str, collected_date: str) -> dict:
+    rows = fetch_sidra(weights_api_url)
+    raw_weights: dict[str, float] = {}
+    ref_month = ""
+    for row in rows:
+        code = str(row.get("D4C", "")).strip()
+        if code in WEIGHT_ITEMS:
+            val = parse_value(row.get("V"))
+            if val is not None:
+                raw_weights[WEIGHT_ITEMS[code]] = val
+            if not ref_month and len(str(row.get("D3C", ""))) == 6:
+                ref_month = format_month(str(row["D3C"]))
+
+    if len(raw_weights) != 3:
+        raise RuntimeError(f"Expected 3 official IBGE weights, got {raw_weights}")
+
+    total = sum(raw_weights.values())
+    norm = {k: round(v / total, 6) for k, v in raw_weights.items()}
+    # Ensure exact 1.0 sum after rounding
+    norm["transporte"] = round(1.0 - norm["moradia"] - norm["alimentacao"], 6)
+
+    return {
+        "mes_referencia": ref_month,
+        "data_coleta": collected_date,
+        "url_api": weights_api_url,
+        "raw_ipca_weight_pct": raw_weights,
+        "raw_ipca_sum_pct": round(total, 4),
+        "normalized_weights": norm,
+    }
+
+
 def main() -> int:
     cfg = load_config()
     src = cfg["sources"]["ibge_sidra_7060"]
     api_url = src["api_url"]
+    weights_api_url = src["weights_api_url"]
     collected_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     collected_date = collected_at[:10]
 
-    print(f"Fetching IBGE SIDRA Tabela 7060 (RM Recife)...")
+    print("Fetching IBGE SIDRA Tabela 7060 variations (RM Recife)...")
     rows = fetch_sidra(api_url)
+
+    print("Fetching IBGE SIDRA Tabela 7060 official weights v/66 (RM Recife)...")
+    official_weights = fetch_official_weights(weights_api_url, collected_date)
 
     by_month: dict[str, dict[str, float | str | None]] = {}
     for row in rows:
@@ -92,7 +136,6 @@ def main() -> int:
         )
         entry[ITEMS[code]] = val
 
-    # Keep only months where all core series exist
     core_cols = ["ipca_geral", "alimentacao", "moradia_aluguel", "onibus_urbano", "gasolina", "etanol"]
     sorted_months = sorted(by_month.keys())
     complete_rows = []
@@ -129,6 +172,7 @@ def main() -> int:
                     "last_month": complete_rows[-1]["mes_referencia"],
                     "skipped_incomplete_months": skipped,
                 },
+                "official_weights_rm_recife": official_weights,
                 "records": complete_rows,
             },
             f,
@@ -159,12 +203,13 @@ def main() -> int:
         for r in complete_rows:
             writer.writerow(r)
 
+    nw = official_weights["normalized_weights"]
     print(
         f"Saved {len(complete_rows)} months ({complete_rows[0]['mes_referencia']} -> "
-        f"{complete_rows[-1]['mes_referencia']}) to {raw_json_path.relative_to(ROOT)} and {csv_path.relative_to(ROOT)}"
+        f"{complete_rows[-1]['mes_referencia']}) | Official IBGE RM Recife weights: "
+        f"Moradia={nw['moradia']*100:.2f}%, Alimentacao={nw['alimentacao']*100:.2f}%, "
+        f"Transporte={nw['transporte']*100:.2f}%"
     )
-    if skipped:
-        print(f"Skipped incomplete months: {skipped}")
     return 0
 
 

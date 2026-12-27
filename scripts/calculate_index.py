@@ -1,15 +1,8 @@
 """Deterministic Laspeyres-type index engine for Quanto Custa Estudar? (Recife).
 
-Reads data/config.json and data/raw/ibge_ipca_rm_recife.json, computes:
-- Component subindices (base_month = 100) for Moradia, Alimentação, Transporte/Combustíveis
-- Composite student cost-of-living index (Laspeyres weighted sum)
-- Benchmark IPCA Geral RM Recife subindex (base_month = 100)
-- 1m, 3m, 6m, 12m (YoY) percentage variations
-- Exact percentage-point contributions per component (sum == total variation)
-
-Outputs:
-- data/processed/serie_indice.csv
-- public/data/index_data.json
+Computes base-100 subindices, composite student cost-of-living index, 1/3/6/12m
+variations, and exact percentage-point contributions across all configured
+student profiles (República/Aluguel, Com a família, Referência IBGE RM Recife).
 
 Usage:
     python scripts/calculate_index.py
@@ -41,7 +34,6 @@ def load_inputs() -> tuple[dict, dict]:
 
 
 def chain_subindex(monthly_pcts: list[float], base_idx: int) -> list[float]:
-    """Chain monthly percentage variations (%) into a base-100 subindex."""
     n = len(monthly_pcts)
     vals = [0.0] * n
     vals[base_idx] = 100.0
@@ -52,55 +44,25 @@ def chain_subindex(monthly_pcts: list[float], base_idx: int) -> list[float]:
     return vals
 
 
-def compute_index(cfg: dict, raw: dict) -> dict:
-    weights = cfg["weights"]
+def build_profile_series(
+    records: list[dict],
+    weights: dict[str, float],
+    sub_lists: dict[str, list[float]],
+) -> tuple[list[dict], dict]:
     w_sum = sum(weights[c] for c in COMPONENTS)
-    if abs(w_sum - 1.0) > 1e-9:
-        raise ValueError(f"Component weights must sum to 1.0, got {w_sum}")
-
-    t_weights = cfg["transport_subweights"]
-    tw_sum = sum(t_weights.values())
-    if abs(tw_sum - 1.0) > 1e-9:
-        raise ValueError(f"Transport subweights must sum to 1.0, got {tw_sum}")
-
-    records = sorted(raw["records"], key=lambda r: r["mes_referencia"])
-    months = [r["mes_referencia"] for r in records]
-    base_month = cfg["base_month"]
-    if base_month not in months:
-        raise ValueError(f"Configured base_month {base_month} not found in raw data")
-    base_idx = months.index(base_month)
-
-    s_moradia = chain_subindex([float(r["moradia_aluguel"]) for r in records], base_idx)
-    s_alimentacao = chain_subindex([float(r["alimentacao"]) for r in records], base_idx)
-    s_alim_dom = chain_subindex([float(r["alimentacao_domicilio"]) for r in records], base_idx)
-    s_alim_fora = chain_subindex([float(r["alimentacao_fora"]) for r in records], base_idx)
-
-    s_onibus = chain_subindex([float(r["onibus_urbano"]) for r in records], base_idx)
-    s_gasolina = chain_subindex([float(r["gasolina"]) for r in records], base_idx)
-    s_etanol = chain_subindex([float(r["etanol"]) for r in records], base_idx)
-    s_transporte = [
-        t_weights["onibus_urbano"] * s_onibus[i]
-        + t_weights["gasolina"] * s_gasolina[i]
-        + t_weights["etanol"] * s_etanol[i]
-        for i in range(len(records))
-    ]
-
-    s_ipca_geral = chain_subindex([float(r["ipca_geral"]) for r in records], base_idx)
+    if abs(w_sum - 1.0) > 1e-6:
+        raise ValueError(f"Profile weights must sum to 1.0, got {w_sum}")
 
     composite = [
-        weights["moradia"] * s_moradia[i]
-        + weights["alimentacao"] * s_alimentacao[i]
-        + weights["transporte"] * s_transporte[i]
+        weights["moradia"] * sub_lists["moradia"][i]
+        + weights["alimentacao"] * sub_lists["alimentacao"][i]
+        + weights["transporte"] * sub_lists["transporte"][i]
         for i in range(len(records))
     ]
 
     series = []
     for i, rec in enumerate(records):
-        sub = {
-            "moradia": s_moradia[i],
-            "alimentacao": s_alimentacao[i],
-            "transporte": s_transporte[i],
-        }
+        sub = {c: sub_lists[c][i] for c in COMPONENTS}
         variations: dict[str, dict[str, float | None]] = {}
         contributions_pp: dict[str, dict[str, float | None]] = {}
 
@@ -108,16 +70,10 @@ def compute_index(cfg: dict, raw: dict) -> dict:
             key = f"{h}m"
             if i >= h:
                 prev_idx = composite[i - h]
-                prev_sub = {
-                    "moradia": s_moradia[i - h],
-                    "alimentacao": s_alimentacao[i - h],
-                    "transporte": s_transporte[i - h],
-                }
+                prev_sub = {c: sub_lists[c][i - h] for c in COMPONENTS}
                 total_var = (composite[i] / prev_idx - 1.0) * 100.0
-                ipca_var = (s_ipca_geral[i] / s_ipca_geral[i - h] - 1.0) * 100.0
-                comp_vars = {
-                    c: (sub[c] / prev_sub[c] - 1.0) * 100.0 for c in COMPONENTS
-                }
+                ipca_var = (sub_lists["ipca_geral"][i] / sub_lists["ipca_geral"][i - h] - 1.0) * 100.0
+                comp_vars = {c: (sub[c] / prev_sub[c] - 1.0) * 100.0 for c in COMPONENTS}
                 contribs = {
                     c: (weights[c] * (sub[c] - prev_sub[c]) / prev_idx) * 100.0
                     for c in COMPONENTS
@@ -156,15 +112,15 @@ def compute_index(cfg: dict, raw: dict) -> dict:
                 "mes_label": rec["mes_label"],
                 "indice_geral": round(composite[i], 6),
                 "subindices": {
-                    "moradia": round(s_moradia[i], 6),
-                    "alimentacao": round(s_alimentacao[i], 6),
-                    "transporte": round(s_transporte[i], 6),
-                    "ipca_geral": round(s_ipca_geral[i], 6),
-                    "onibus_urbano": round(s_onibus[i], 6),
-                    "gasolina": round(s_gasolina[i], 6),
-                    "etanol": round(s_etanol[i], 6),
-                    "alimentacao_domicilio": round(s_alim_dom[i], 6),
-                    "alimentacao_fora": round(s_alim_fora[i], 6),
+                    "moradia": round(sub_lists["moradia"][i], 6),
+                    "alimentacao": round(sub_lists["alimentacao"][i], 6),
+                    "transporte": round(sub_lists["transporte"][i], 6),
+                    "ipca_geral": round(sub_lists["ipca_geral"][i], 6),
+                    "onibus_urbano": round(sub_lists["onibus_urbano"][i], 6),
+                    "gasolina": round(sub_lists["gasolina"][i], 6),
+                    "etanol": round(sub_lists["etanol"][i], 6),
+                    "alimentacao_domicilio": round(sub_lists["alimentacao_domicilio"][i], 6),
+                    "alimentacao_fora": round(sub_lists["alimentacao_fora"][i], 6),
                 },
                 "variacoes_pct": variations,
                 "contribuicoes_pp": contributions_pp,
@@ -188,54 +144,141 @@ def compute_index(cfg: dict, raw: dict) -> dict:
 
     latest = series[-1]
     latest_1m_contribs = latest["contribuicoes_pp"]["1m"]
-    top_component_1m = max(
-        COMPONENTS, key=lambda c: abs(latest_1m_contribs[c] or 0.0)
+    top_abs = max(COMPONENTS, key=lambda c: abs(latest_1m_contribs[c] or 0.0))
+    top_pos = max(
+        COMPONENTS,
+        key=lambda c: latest_1m_contribs[c] if latest_1m_contribs[c] is not None else -999.0,
     )
-    top_positive_1m = max(
-        COMPONENTS, key=lambda c: latest_1m_contribs[c] if latest_1m_contribs[c] is not None else -999.0
-    )
+    latest_summary = {
+        "mes_referencia": latest["mes_referencia"],
+        "mes_label": latest["mes_label"],
+        "indice_geral": latest["indice_geral"],
+        "subindices": latest["subindices"],
+        "variacoes_pct": latest["variacoes_pct"],
+        "contribuicoes_pp": latest["contribuicoes_pp"],
+        "top_contributor_abs_1m": top_abs,
+        "top_contributor_pos_1m": top_pos,
+    }
+    return series, latest_summary
+
+
+def compute_index(cfg: dict, raw: dict) -> dict:
+    t_weights = cfg["transport_subweights"]
+    if abs(sum(t_weights.values()) - 1.0) > 1e-9:
+        raise ValueError("Transport subweights must sum to 1.0")
+
+    records = sorted(raw["records"], key=lambda r: r["mes_referencia"])
+    months = [r["mes_referencia"] for r in records]
+    base_month = cfg["base_month"]
+    if base_month not in months:
+        raise ValueError(f"Configured base_month {base_month} not found in raw data")
+    base_idx = months.index(base_month)
+
+    s_onibus = chain_subindex([float(r["onibus_urbano"]) for r in records], base_idx)
+    s_gasolina = chain_subindex([float(r["gasolina"]) for r in records], base_idx)
+    s_etanol = chain_subindex([float(r["etanol"]) for r in records], base_idx)
+    s_transporte = [
+        t_weights["onibus_urbano"] * s_onibus[i]
+        + t_weights["gasolina"] * s_gasolina[i]
+        + t_weights["etanol"] * s_etanol[i]
+        for i in range(len(records))
+    ]
+
+    sub_lists = {
+        "moradia": chain_subindex([float(r["moradia_aluguel"]) for r in records], base_idx),
+        "alimentacao": chain_subindex([float(r["alimentacao"]) for r in records], base_idx),
+        "transporte": s_transporte,
+        "ipca_geral": chain_subindex([float(r["ipca_geral"]) for r in records], base_idx),
+        "onibus_urbano": s_onibus,
+        "gasolina": s_gasolina,
+        "etanol": s_etanol,
+        "alimentacao_domicilio": chain_subindex(
+            [float(r["alimentacao_domicilio"]) for r in records], base_idx
+        ),
+        "alimentacao_fora": chain_subindex(
+            [float(r["alimentacao_fora"]) for r in records], base_idx
+        ),
+    }
+
+    official_weights_info = raw.get("official_weights_rm_recife", {})
+    profiles_cfg = cfg.get("profiles") or {
+        "republica": {
+            "label": "Mora fora / República",
+            "short_label": "República / Aluguel",
+            "description": "Cesta padrão configurada em data/config.json.",
+            "source_note": "Pesos configuráveis em data/config.json.",
+            "weights": cfg["weights"],
+        }
+    }
+
+    profiles_out: dict[str, dict] = {}
+    for pid, pcfg in profiles_cfg.items():
+        if pcfg["weights"] == "auto_ibge_rm_recife":
+            p_weights = official_weights_info["normalized_weights"]
+        else:
+            p_weights = pcfg["weights"]
+        p_series, p_latest = build_profile_series(records, p_weights, sub_lists)
+        profiles_out[pid] = {
+            "id": pid,
+            "label": pcfg["label"],
+            "short_label": pcfg["short_label"],
+            "description": pcfg["description"],
+            "source_note": pcfg["source_note"],
+            "weights": p_weights,
+            "latest": p_latest,
+            "series": p_series,
+        }
+
+    default_pid = cfg.get("default_profile", "republica")
+    if default_pid not in profiles_out:
+        default_pid = next(iter(profiles_out.keys()))
+    default_prof = profiles_out[default_pid]
 
     return {
         "metadata": {
             "project": cfg["project"],
             "region": cfg["region"]["name"],
             "base_month": base_month,
-            "months_count": len(series),
-            "first_month": series[0]["mes_referencia"],
-            "last_month": latest["mes_referencia"],
-            "last_month_label": latest["mes_label"],
+            "default_profile": default_pid,
+            "months_count": len(default_prof["series"]),
+            "first_month": default_prof["series"][0]["mes_referencia"],
+            "last_month": default_prof["latest"]["mes_referencia"],
+            "last_month_label": default_prof["latest"]["mes_label"],
             "collected_at_utc": raw["metadata"]["collected_at_utc"],
             "collected_date": raw["metadata"]["collected_date"],
         },
         "config": {
-            "weights": weights,
+            "weights": default_prof["weights"],
             "transport_subweights": t_weights,
             "simulator_defaults": cfg["simulator_defaults"],
+            "analytics": cfg.get("analytics", {}),
+            "official_weights_rm_recife": official_weights_info,
         },
-        "latest": {
-            "mes_referencia": latest["mes_referencia"],
-            "mes_label": latest["mes_label"],
-            "indice_geral": latest["indice_geral"],
-            "subindices": latest["subindices"],
-            "variacoes_pct": latest["variacoes_pct"],
-            "contribuicoes_pp": latest["contribuicoes_pp"],
-            "top_contributor_abs_1m": top_component_1m,
-            "top_contributor_pos_1m": top_positive_1m,
-        },
+        "latest": default_prof["latest"],
+        "profiles": profiles_out,
         "sources": cfg["sources"],
         "revisions": [
+            {
+                "version": "1.1.0",
+                "date": raw["metadata"]["collected_date"],
+                "description": (
+                    "Adição de 3 perfis selecionáveis (República/Aluguel, Mora com a família e "
+                    "Referência Oficial IBGE RM Recife via SIDRA v/66) dispensando dependência "
+                    "de coleta primária em campo, além de instrumentação de medição de impacto."
+                ),
+            },
             {
                 "version": "1.0.0",
                 "date": raw["metadata"]["collected_date"],
                 "description": (
                     "Lançamento da série inicial (36 meses: "
-                    f"{series[0]['mes_referencia']} a {latest['mes_referencia']}) com dados oficiais "
-                    "IBGE/IPCA RM Recife (Tabela SIDRA 7060), base 2024-01 = 100 e pesos iniciais "
-                    "Moradia 40% / Alimentação 35% / Transporte 25%."
+                    f"{default_prof['series'][0]['mes_referencia']} a "
+                    f"{default_prof['latest']['mes_referencia']}) com dados oficiais "
+                    "IBGE/IPCA RM Recife (Tabela SIDRA 7060), base 2024-01 = 100."
                 ),
-            }
+            },
         ],
-        "series": series,
+        "series": default_prof["series"],
     }
 
 
@@ -306,19 +349,15 @@ def main() -> int:
     cfg, raw = load_inputs()
     result = compute_index(cfg, raw)
     write_outputs(result)
-    lat = result["latest"]
-    print(
-        f"Index computed ({result['metadata']['months_count']} months, base {result['metadata']['base_month']}=100)."
-    )
-    print(
-        f"Latest ({lat['mes_referencia']}): Index={lat['indice_geral']:.2f}, "
-        f"1m={lat['variacoes_pct']['1m']['geral']:+.2f}%, "
-        f"3m={lat['variacoes_pct']['3m']['geral']:+.2f}%, "
-        f"6m={lat['variacoes_pct']['6m']['geral']:+.2f}%, "
-        f"12m={lat['variacoes_pct']['12m']['geral']:+.2f}%, "
-        f"Top contributor (1m)={lat['top_contributor_pos_1m']} "
-        f"({lat['contribuicoes_pp']['1m'][lat['top_contributor_pos_1m']]:+.2f} p.p.)"
-    )
+    for pid, prof in result["profiles"].items():
+        lat = prof["latest"]
+        w = prof["weights"]
+        print(
+            f"[{pid}] ({w['moradia']*100:.1f}/{w['alimentacao']*100:.1f}/{w['transporte']*100:.1f}%) "
+            f"Latest ({lat['mes_referencia']}): Index={lat['indice_geral']:.2f}, "
+            f"1m={lat['variacoes_pct']['1m']['geral']:+.2f}%, "
+            f"12m={lat['variacoes_pct']['12m']['geral']:+.2f}%"
+        )
     return 0
 
 

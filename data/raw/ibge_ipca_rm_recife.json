@@ -8,12 +8,28 @@
       "ibge_code": "2601",
       "level": "n7"
     },
-    "collected_at_utc": "2026-12-27T21:25:22Z",
+    "collected_at_utc": "2026-12-27T22:26:17Z",
     "collected_date": "2026-12-27",
     "months_count": 36,
     "first_month": "2023-12",
     "last_month": "2026-11",
     "skipped_incomplete_months": []
+  },
+  "official_weights_rm_recife": {
+    "mes_referencia": "2026-11",
+    "data_coleta": "2026-12-27",
+    "url_api": "https://apisidra.ibge.gov.br/values/t/7060/n7/2601/v/66/p/last%201/c315/7445,7170,7626",
+    "raw_ipca_weight_pct": {
+      "moradia": 13.5381,
+      "alimentacao": 23.8899,
+      "transporte": 19.0454
+    },
+    "raw_ipca_sum_pct": 56.4734,
+    "normalized_weights": {
+      "moradia": 0.239725,
+      "alimentacao": 0.423029,
+      "transporte": 0.337246
+    }
   },
   "records": [
     {

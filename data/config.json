@@ -7,10 +7,42 @@
   },
   "base_month": "2024-01",
   "series_months": 36,
+  "default_profile": "republica",
   "weights": {
     "moradia": 0.40,
     "alimentacao": 0.35,
     "transporte": 0.25
+  },
+  "profiles": {
+    "republica": {
+      "label": "Mora fora / República",
+      "short_label": "República / Aluguel",
+      "description": "Estudante que arca com aluguel (quarto, kitnet ou república), alimentação e deslocamento.",
+      "source_note": "Cesta estudantil estilizada (40% / 35% / 25%), configurável em data/config.json.",
+      "weights": {
+        "moradia": 0.40,
+        "alimentacao": 0.35,
+        "transporte": 0.25
+      }
+    },
+    "familia": {
+      "label": "Mora com a família",
+      "short_label": "Com a família",
+      "description": "Estudante sem despesa direta de aluguel, concentrando o orçamento em alimentação e transporte.",
+      "source_note": "Recorte sem moradia (0% / 60% / 40%), inspirado no perfil majoritário da V Pesquisa ANDIFES/FONAPRACE.",
+      "weights": {
+        "moradia": 0.0,
+        "alimentacao": 0.60,
+        "transporte": 0.40
+      }
+    },
+    "ibge_recife": {
+      "label": "Referência Oficial IBGE (RM Recife)",
+      "short_label": "IBGE RM Recife",
+      "description": "Pesos oficiais do IPCA RM Recife (variável 66 — peso mensal) para Habitação, Alimentação e Transportes renormalizados para 100%.",
+      "source_note": "Coletado automaticamente da API IBGE SIDRA Tabela 7060 (v/66) — dispensa pesquisa de campo.",
+      "weights": "auto_ibge_rm_recife"
+    }
   },
   "transport_subweights": {
     "onibus_urbano": 0.60,
@@ -28,13 +60,29 @@
     "consumo_km_por_litro": 12.0,
     "preco_gasolina_brl": 6.29
   },
+  "analytics": {
+    "goatcounter_code": "",
+    "ga4_measurement_id": "",
+    "feedback_url": "https://github.com/pauloandresdf/quanto-custa-estudar/issues/new?title=%5BFeedback%5D+Observat%C3%B3rio+Quanto+Custa+Estudar&body=1.+Qual+tela+voc%C3%AA+usou%3F%0A2.+O+que+ajudou+ou+pode+melhorar%3F%0A3.+Qual+%C3%A9+seu+perfil+(estudante%2C+professor%2C+outro)%3F",
+    "mvp_targets": {
+      "monthly_visits": 100,
+      "monthly_downloads": 20,
+      "monthly_feedbacks": 5
+    }
+  },
   "sources": {
     "ibge_sidra_7060": {
       "name": "IBGE — IPCA (Tabela SIDRA 7060 — RM Recife)",
       "url": "https://sidra.ibge.gov.br/tabela/7060",
       "api_url": "https://apisidra.ibge.gov.br/values/t/7060/n7/2601/v/63/p/last%2036/c315/7169,7170,7171,7432,7448,7628,7657,7658",
+      "weights_api_url": "https://apisidra.ibge.gov.br/values/t/7060/n7/2601/v/66/p/last%201/c315/7445,7170,7626",
       "license": "Dados Públicos Oficiais — IBGE",
       "frequency": "Mensal"
+    },
+    "andifes_fonaprace": {
+      "name": "ANDIFES / FONAPRACE — Pesquisa Nacional de Perfil Socioeconômico dos Graduandos das IFES",
+      "url": "https://www.andifes.org.br/",
+      "note": "Referência bibliográfica pública para a estrutura de perfis (moradia com família vs. república/aluguel) sem depender de coleta primária em campo."
     },
     "grande_recife_tarifa": {
       "name": "Grande Recife Consórcio de Transporte — Tarifa Bilhete Único (Anel A)",
