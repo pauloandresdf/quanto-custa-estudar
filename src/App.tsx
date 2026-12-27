@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import type { IndexDataset, TabId } from './types';
+import type { IndexDataset, SeriesPoint, TabId } from './types';
 import { Navbar } from './components/Navbar';
 import { HomeView } from './components/HomeView';
 import { DashboardView } from './components/DashboardView';
+import { SimulatorView } from './components/SimulatorView';
+import { exportIndexWorkbook } from './utils/excelExport';
 import { fmtDateBR } from './utils/format';
 
 export default function App() {
@@ -40,6 +42,27 @@ export default function App() {
     );
   }
 
+  const handleExportSlice = (slice: SeriesPoint[], label: string) => {
+    if (!data) return;
+    const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    exportIndexWorkbook(
+      data,
+      slice,
+      label,
+      `quanto-custa-estudar-recife-${slug}-${data.metadata.last_month}.xlsx`
+    );
+  };
+
+  const handleExportFull = () => {
+    if (!data) return;
+    exportIndexWorkbook(
+      data,
+      data.series,
+      'Base Completa',
+      `quanto-custa-estudar-recife-base-completa-${data.metadata.last_month}.xlsx`
+    );
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
       <Navbar
@@ -50,8 +73,15 @@ export default function App() {
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {activeTab === 'inicio' && <HomeView data={data} onNavigate={setActiveTab} />}
-        {activeTab === 'painel' && <DashboardView data={data} />}
-        {activeTab !== 'inicio' && activeTab !== 'painel' && (
+        {activeTab === 'painel' && (
+          <DashboardView
+            data={data}
+            onExportSlice={handleExportSlice}
+            onExportFull={handleExportFull}
+          />
+        )}
+        {activeTab === 'simulador' && <SimulatorView data={data} />}
+        {activeTab !== 'inicio' && activeTab !== 'painel' && activeTab !== 'simulador' && (
           <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">
             Módulo <strong>{activeTab}</strong> em integração na próxima entrega.
           </div>
