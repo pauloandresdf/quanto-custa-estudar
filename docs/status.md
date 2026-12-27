@@ -12,7 +12,7 @@
 - [x] **6. Frontend — Briefing, Aprenda e Metodologia (`feat/briefing`)** — Briefing mensal (tela + PDF 1 página gerado por `scripts/generate_briefing_pdf.py`), Flashcards & Quiz, página de Metodologia auditável com links de documentação
 - [x] **7. QA e Credibilidade** — auditoria de somas (`sum(contribuicoes_pp) == variacao_total_pct`), premissas visíveis, fontes/links, zero dados fictícios, PDF validado (11/11 testes automatizados)
 - [x] **8. Deploy (`chore/deploy`)** — publicação estática pública sem login via GitHub Pages (`https://pauloandresdf.github.io/quanto-custa-estudar/`)
-- [ ] **9. Entrega Final (`docs/entrega-final`)** — `README.md`, `docs/documentacao-tecnica.md`, `docs/manual-de-uso.md`, links no rodapé/metodologia e texto final do LinkedIn
+- [x] **9. Entrega Final (`docs/entrega-final`)** — `README.md`, `docs/documentacao-tecnica.md`, `docs/manual-de-uso.md`, links no rodapé/metodologia e texto final do LinkedIn prontos
 
 ## Bloqueios / Observações
 - Os arquivos `01-documentacao-tecnica.md`, `02-manual-de-uso.md` e `03-publicacao-linkedin.md` não estavam na pasta do projeto (`C:\Users\SUPERBOOK\Gemini-Idea` continha apenas `quanto-custa-estudar-plano-completo.pdf`). Serão criados do zero com todos os campos reais preenchidos.
