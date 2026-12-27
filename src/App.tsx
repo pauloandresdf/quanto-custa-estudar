@@ -4,8 +4,13 @@ import { Navbar } from './components/Navbar';
 import { HomeView } from './components/HomeView';
 import { DashboardView } from './components/DashboardView';
 import { SimulatorView } from './components/SimulatorView';
+import { BriefingView } from './components/BriefingView';
+import { LearnView } from './components/LearnView';
+import { MethodologyView } from './components/MethodologyView';
 import { exportIndexWorkbook } from './utils/excelExport';
 import { fmtDateBR } from './utils/format';
+
+const REPO_URL = 'https://github.com/pauloandresdf/quanto-custa-estudar';
 
 export default function App() {
   const [data, setData] = useState<IndexDataset | null>(null);
@@ -43,7 +48,6 @@ export default function App() {
   }
 
   const handleExportSlice = (slice: SeriesPoint[], label: string) => {
-    if (!data) return;
     const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     exportIndexWorkbook(
       data,
@@ -54,7 +58,6 @@ export default function App() {
   };
 
   const handleExportFull = () => {
-    if (!data) return;
     exportIndexWorkbook(
       data,
       data.series,
@@ -81,11 +84,9 @@ export default function App() {
           />
         )}
         {activeTab === 'simulador' && <SimulatorView data={data} />}
-        {activeTab !== 'inicio' && activeTab !== 'painel' && activeTab !== 'simulador' && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">
-            Módulo <strong>{activeTab}</strong> em integração na próxima entrega.
-          </div>
-        )}
+        {activeTab === 'briefings' && <BriefingView data={data} />}
+        {activeTab === 'aprenda' && <LearnView data={data} />}
+        {activeTab === 'metodologia' && <MethodologyView data={data} />}
       </main>
 
       <footer className="no-print border-t border-slate-200 bg-white">
@@ -98,15 +99,33 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-3">
             <span>Fonte: IBGE/IPCA RM Recife</span>
             <span>·</span>
-            <span>Última coleta: {fmtDateBR(data.metadata.collected_date)}</span>
+            <span>Coleta: {fmtDateBR(data.metadata.collected_date)}</span>
             <span>·</span>
             <a
-              href="https://github.com/pauloandresdf/quanto-custa-estudar"
+              href={`${REPO_URL}/blob/main/docs/documentacao-tecnica.md`}
               target="_blank"
               rel="noreferrer"
               className="font-medium text-teal-700 hover:underline"
             >
-              Repositório GitHub
+              Doc. Técnica
+            </a>
+            <span>·</span>
+            <a
+              href={`${REPO_URL}/blob/main/docs/manual-de-uso.md`}
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-teal-700 hover:underline"
+            >
+              Manual de Uso
+            </a>
+            <span>·</span>
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-teal-700 hover:underline"
+            >
+              GitHub
             </a>
           </div>
         </div>
