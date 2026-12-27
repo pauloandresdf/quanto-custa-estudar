@@ -4,10 +4,9 @@ import { fmtDateBR, fmtNumber, fmtPP, fmtPct } from '../utils/format';
 
 interface BriefingViewProps {
   data: IndexDataset;
-  onPdfDownload?: () => void;
 }
 
-export function BriefingView({ data, onPdfDownload }: BriefingViewProps) {
+export function BriefingView({ data }: BriefingViewProps) {
   const { latest, metadata, series } = data;
   const lastRow = series[series.length - 1];
   const v1m = latest.variacoes_pct['1m'];
@@ -32,7 +31,6 @@ export function BriefingView({ data, onPdfDownload }: BriefingViewProps) {
           <a
             href={pdfHref}
             download={`briefing-quanto-custa-estudar-${latest.mes_referencia}.pdf`}
-            onClick={onPdfDownload}
             className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
           >
             <Download className="h-4 w-4" />

@@ -33,16 +33,6 @@
       "consumo_km_por_litro": 12.0,
       "preco_gasolina_brl": 6.29
     },
-    "analytics": {
-      "goatcounter_code": "",
-      "ga4_measurement_id": "",
-      "feedback_url": "https://github.com/pauloandresdf/quanto-custa-estudar/issues/new?title=%5BFeedback%5D+Observat%C3%B3rio+Quanto+Custa+Estudar&body=1.+Qual+tela+voc%C3%AA+usou%3F%0A2.+O+que+ajudou+ou+pode+melhorar%3F%0A3.+Qual+%C3%A9+seu+perfil+(estudante%2C+professor%2C+outro)%3F",
-      "mvp_targets": {
-        "monthly_visits": 100,
-        "monthly_downloads": 20,
-        "monthly_feedbacks": 5
-      }
-    },
     "official_weights_rm_recife": {
       "mes_referencia": "2026-11",
       "data_coleta": "2026-12-27",
@@ -9825,7 +9815,7 @@
     {
       "version": "1.1.0",
       "date": "2026-12-27",
-      "description": "Adição de 3 perfis selecionáveis (República/Aluguel, Mora com a família e Referência Oficial IBGE RM Recife via SIDRA v/66) dispensando dependência de coleta primária em campo, além de instrumentação de medição de impacto."
+      "description": "Adição de 3 perfis selecionáveis (República/Aluguel, Mora com a família e Referência Oficial IBGE RM Recife via SIDRA v/66) dispensando dependência de coleta primária em campo, e indicador de impacto real no poder de compra."
     },
     {
       "version": "1.0.0",

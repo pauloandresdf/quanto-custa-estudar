@@ -76,17 +76,6 @@ export interface StudentProfile {
   series: SeriesPoint[];
 }
 
-export interface AnalyticsConfig {
-  goatcounter_code?: string;
-  ga4_measurement_id?: string;
-  feedback_url?: string;
-  mvp_targets?: {
-    monthly_visits: number;
-    monthly_downloads: number;
-    monthly_feedbacks: number;
-  };
-}
-
 export interface IndexDataset {
   metadata: {
     project: string;
@@ -118,7 +107,6 @@ export interface IndexDataset {
       consumo_km_por_litro: number;
       preco_gasolina_brl: number;
     };
-    analytics?: AnalyticsConfig;
     official_weights_rm_recife?: {
       mes_referencia: string;
       data_coleta: string;
